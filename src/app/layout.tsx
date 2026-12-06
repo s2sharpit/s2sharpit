@@ -1,12 +1,16 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
-import { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 });
+
+// `cover`: lets the page reach under the iPhone home indicator, so the bottom tab bar can sit
+// just above it using the safe-area inset.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://s2sharpit.dev"),

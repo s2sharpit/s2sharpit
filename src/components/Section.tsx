@@ -14,7 +14,7 @@ export default function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 py-20 sm:py-28">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-4 sm:scroll-mt-24 py-20 sm:py-28">
       <Reveal>
         <h2
           id={`${id}-title`}

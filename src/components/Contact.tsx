@@ -7,7 +7,7 @@ import { about, profile } from "@/data/portfolio";
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-24 py-28 text-center sm:py-36">
+    <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-4 sm:scroll-mt-24 py-28 text-center sm:py-36">
       <Reveal>
         <h2 id="contact-title" className="text-[44px] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-7xl">
           Let&apos;s build <span className="text-gradient">something great.</span>

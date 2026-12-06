@@ -2,7 +2,7 @@ import { profile, socials } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="border-border text-muted-text flex flex-col gap-4 border-t py-8 text-xs sm:flex-row sm:items-center sm:justify-between">
+    <footer className="border-border text-muted-text flex flex-col gap-4 border-t pt-8 pb-[calc(env(safe-area-inset-bottom)+6.5rem)] text-xs sm:pb-8 sm:flex-row sm:items-center sm:justify-between">
       <p>
         Copyright © {new Date().getFullYear()} {profile.name}. Built with Next.js and{" "}
         <a
