@@ -58,7 +58,7 @@ export default function ProfileAvatar({ src, alt }: ProfileAvatarProps) {
           setIsRendered(true);
           setIsOpen(true);
         }}
-        className="relative size-28 sm:size-32 rounded-full overflow-hidden border border-white/30 p-1 bg-white/10 shrink-0 shadow-[0_10px_40px_-10px_var(--accent)] cursor-pointer group hover:scale-105 hover:border-accent hover:shadow-[0_0_15px_var(--accent)] focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-transparent transition-all duration-300 ease-out"
+        className="relative mx-auto block size-28 sm:size-32 rounded-full overflow-hidden shrink-0 cursor-pointer group shadow-[0_20px_50px_-20px_rgb(0_0_0/0.5)] ring-1 ring-black/5 dark:ring-white/15 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-transform duration-500 ease-out"
         aria-label="View profile picture in large size"
       >
         <div className="w-full h-full rounded-full overflow-hidden relative">

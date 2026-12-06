@@ -1,31 +1,25 @@
-"use client";
-
-import Glass from "@/components/Glass";
+import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
 import { skillCategories } from "@/data/portfolio";
 
+// Laid out like Apple's Tech Specs page: a label, then the facts, between hairlines.
 export default function Skills() {
   return (
-    <Section id="skills" eyebrow="04 — Skills" title="Toolbox">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-        {skillCategories.map((group, i) => (
-          <Glass
-            key={group.category}
-            className={`p-6 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "sm:col-span-2 lg:col-span-3" : ""}`}
-          >
-            <h3 className="font-sans text-xs font-bold tracking-[0.2em] uppercase opacity-70">
-              {group.category}
-            </h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {group.skills.map((skill) => (
-                <li key={skill} className="chip">
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </Glass>
+    <Section id="skills" title="Skills." kicker="The toolbox.">
+      <dl className="border-border border-t">
+        {skillCategories.map((group) => (
+          <Reveal key={group.category} className="border-border grid gap-3 border-b py-7 md:grid-cols-12 md:gap-10">
+            <dt className="text-[17px] font-semibold md:col-span-4">{group.category}</dt>
+            <dd className="md:col-span-8">
+              <ul className="text-muted-text flex flex-wrap gap-x-6 gap-y-2 text-[17px]">
+                {group.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </dd>
+          </Reveal>
         ))}
-      </div>
+      </dl>
     </Section>
   );
 }

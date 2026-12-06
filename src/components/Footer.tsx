@@ -1,15 +1,29 @@
-"use client";
-
-import Glass from "@/components/Glass";
-import { profile } from "@/data/portfolio";
+import { profile, socials } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <Glass role="contentinfo" className="flex flex-col items-center justify-between gap-2 rounded-3xl px-6 py-4 text-xs sm:rounded-full sm:flex-row">
-      <span>
-        © {new Date().getFullYear()} {profile.name}
-      </span>
-      <span className="opacity-70">Built with Next.js, Tailwind CSS &amp; liquid glass.</span>
-    </Glass>
+    <footer className="border-border text-muted-text flex flex-col gap-4 border-t py-8 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        Copyright © {new Date().getFullYear()} {profile.name}. Built with Next.js and{" "}
+        <a
+          href="https://github.com/bilalgursen/liquid-glass"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-foreground underline-offset-2 hover:underline"
+        >
+          Liquid Glass
+        </a>
+        .
+      </p>
+      <ul className="flex gap-5">
+        {socials.map((s) => (
+          <li key={s.key}>
+            <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </footer>
   );
 }

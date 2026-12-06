@@ -4,9 +4,13 @@ export const profile = {
   name: "Tushar Saini",
   role: "Software Engineer",
   location: "Hyderabad, India",
-  tagline: "Full-stack engineer. AI systems builder. High bias for action.",
+  headline: ["Full-stack engineer.", "AI systems builder."],
+  intro:
+    "High bias for action. Software Engineer at Capgemini, building production-ready systems that connect large language models, microservices, and CI/CD.",
+  availability: "Open to backend, full-stack and AI engineering roles",
   avatar: "/avatar.webp",
   cv: "/cv",
+  email: "mailto:s2sharpit@gmail.com",
 };
 
 export type SocialKey = "github" | "linkedin" | "x" | "email";
@@ -27,10 +31,15 @@ export const about = [
   "Open to backend, full-stack, and AI engineering roles where I can contribute meaningfully from day one.",
 ];
 
+export const statement = "I think at the product level before writing a line of code.";
+
+// Every figure comes from the experience and project write-ups below.
 export const stats = [
-  { value: "13M+", label: "users on the platform I build for" },
-  { value: "#12", label: "of 1,000+ GSSoC contributors" },
-  { value: "100+", label: "pull requests merged in open source" },
+  { value: "13M+", label: "users served by the enterprise insurance platform I build at Capgemini." },
+  { value: "#12", label: "out of 1,000+ contributors in GirlScript Summer of Code." },
+  { value: "100+", label: "pull requests merged across 10+ open-source repositories." },
+  { value: "30%", label: "faster page loads after migrating React apps to Next.js SSR." },
+  { value: "81%", label: "accuracy on a 13,000-sample test set for my ML risk model." },
 ];
 
 export const experiences = [
