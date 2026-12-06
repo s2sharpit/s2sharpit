@@ -8,11 +8,14 @@ export default function Reveal({
   as: Tag = "div",
   delay = 0,
   className = "",
+  glassHost = false,
 }: {
   children: ReactNode;
   as?: ElementType;
   delay?: number;
   className?: string;
+  /** Marks it as the host of a liquid-glass layer (its first child). */
+  glassHost?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -33,7 +36,7 @@ export default function Reveal({
   }, []);
 
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}>
+    <Tag ref={ref} data-glass-host={glassHost ? "" : undefined} className={`reveal ${className}`} style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}>
       {children}
     </Tag>
   );

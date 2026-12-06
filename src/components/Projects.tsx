@@ -1,5 +1,5 @@
 import { LuChevronRight } from "react-icons/lu";
-import Reveal from "@/components/Reveal";
+import LiquidCard from "@/components/LiquidCard";
 import Section from "@/components/Section";
 import { projects, type Project } from "@/data/portfolio";
 
@@ -27,12 +27,7 @@ export default function Projects() {
   return (
     <Section id="projects" title="Projects." kicker="Built to ship, not just to demo.">
       {featured && (
-        <Reveal className="tile relative overflow-hidden p-8 sm:p-12">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-1/2 -right-1/4 size-[640px] rounded-full opacity-70"
-            style={{ backgroundImage: "radial-gradient(circle, var(--glow-1), transparent 65%)" }}
-          />
+        <LiquidCard className="p-8 sm:p-12">
           <div className="relative grid gap-10 lg:grid-cols-5">
             <div className="lg:col-span-3">
               <p className="text-accent text-sm font-semibold">Featured · {featured.timeline}</p>
@@ -54,12 +49,12 @@ export default function Projects() {
               </ul>
             </div>
           </div>
-        </Reveal>
+        </LiquidCard>
       )}
 
       <div className="mt-4 grid gap-4 md:grid-cols-3 lg:mt-5 lg:gap-5">
         {rest.map((project, i) => (
-          <Reveal key={project.title} delay={i * 80} className="tile flex flex-col p-8">
+          <LiquidCard key={project.title} delay={i * 80} className="flex flex-col p-8">
             <p className="text-muted-text text-sm">{project.timeline}</p>
             <h3 className="mt-3 text-2xl leading-tight font-semibold tracking-[-0.02em]">{project.title}</h3>
             <p className="mt-1 text-[15px] font-medium">{project.subtitle}</p>
@@ -68,7 +63,7 @@ export default function Projects() {
             <div className="mt-5">
               <Links project={project} />
             </div>
-          </Reveal>
+          </LiquidCard>
         ))}
       </div>
     </Section>
