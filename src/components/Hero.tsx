@@ -9,27 +9,12 @@ import { profile, socials } from "@/data/portfolio";
 export default function Hero() {
   return (
     <section id="top" className="relative flex min-h-[92svh] flex-col items-center justify-center pt-28 pb-16 text-center">
-      {/* A soft glow of colour: the glass chrome has something to bend before the content scrolls under it. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-[-30vw] top-0 -z-10 h-full"
-        style={{
-          backgroundImage: [
-            "radial-gradient(ellipse 30% 35% at 35% 40%, var(--glow-1), transparent 70%)",
-            "radial-gradient(ellipse 28% 32% at 62% 36%, var(--glow-2), transparent 70%)",
-            "radial-gradient(ellipse 26% 28% at 50% 70%, var(--glow-3), transparent 70%)",
-          ].join(", "),
-        }}
-      />
-
       <div className="rise" style={{ "--rise-delay": "0ms" } as React.CSSProperties}>
         <ProfileAvatar src={profile.avatar} alt={profile.name} />
       </div>
-
       <div className="rise" style={{ "--rise-delay": "80ms" } as React.CSSProperties}>
         <h1 className="mt-7 text-xl font-semibold tracking-tight sm:text-2xl">{profile.name}</h1>
       </div>
-
       <div className="rise" style={{ "--rise-delay": "160ms" } as React.CSSProperties}>
         <p className="mt-3 text-[44px] leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-7xl md:text-[88px]">
           {profile.headline[0]}
@@ -37,7 +22,6 @@ export default function Hero() {
           <span className="text-gradient">{profile.headline[1]}</span>
         </p>
       </div>
-
       <div className="rise" style={{ "--rise-delay": "240ms" } as React.CSSProperties}>
         <p className="text-muted-text mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl">
           {profile.intro}
@@ -67,7 +51,6 @@ export default function Hero() {
           ))}
         </ul>
       </div>
-
       <div className="rise" style={{ "--rise-delay": "400ms" } as React.CSSProperties}>
         <p className="text-muted-text mt-10 text-sm">
           <span className="relative mr-2 inline-flex size-2 align-middle">
