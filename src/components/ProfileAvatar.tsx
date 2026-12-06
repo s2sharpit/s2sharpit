@@ -14,15 +14,18 @@ export default function ProfileAvatar({ src, alt }: ProfileAvatarProps) {
   const [isRendered, setIsRendered] = useState(false);
   const [isAnimate, setIsAnimate] = useState(false);
 
+  const close = () => {
+    setIsAnimate(false);
+    setIsOpen(false);
+  };
+
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     if (isOpen) {
-      setIsRendered(true);
       document.body.style.overflow = "hidden";
       // Small delay to allow the browser to register the DOM before animating
       timer = setTimeout(() => setIsAnimate(true), 20);
     } else {
-      setIsAnimate(false);
       timer = setTimeout(() => {
         setIsRendered(false);
         document.body.style.overflow = "";
@@ -36,7 +39,7 @@ export default function ProfileAvatar({ src, alt }: ProfileAvatarProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
+        close();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -51,8 +54,11 @@ export default function ProfileAvatar({ src, alt }: ProfileAvatarProps) {
     <>
       {/* Profile Avatar Button */}
       <button
-        onClick={() => setIsOpen(true)}
-        className="mb-4 relative w-20 h-20 rounded-full overflow-hidden border border-accent/20 p-0.5 bg-background shrink-0 cursor-pointer group hover:scale-105 hover:border-accent hover:shadow-[0_0_15px_var(--accent)] focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-background transition-all duration-300 ease-out"
+        onClick={() => {
+          setIsRendered(true);
+          setIsOpen(true);
+        }}
+        className="relative size-28 sm:size-32 rounded-full overflow-hidden border border-white/30 p-1 bg-white/10 shrink-0 shadow-[0_10px_40px_-10px_var(--accent)] cursor-pointer group hover:scale-105 hover:border-accent hover:shadow-[0_0_15px_var(--accent)] focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-transparent transition-all duration-300 ease-out"
         aria-label="View profile picture in large size"
       >
         <div className="w-full h-full rounded-full overflow-hidden relative">
@@ -61,7 +67,7 @@ export default function ProfileAvatar({ src, alt }: ProfileAvatarProps) {
             alt={alt}
             fill
             priority
-            sizes="80px"
+            sizes="128px"
             className="object-cover transition-transform duration-500 group-hover:scale-110"
           />
         </div>
@@ -76,13 +82,13 @@ export default function ProfileAvatar({ src, alt }: ProfileAvatarProps) {
                 ? "bg-black/60 backdrop-blur-xs opacity-100"
                 : "bg-black/0 backdrop-blur-none opacity-0"
             }`}
-            onClick={() => setIsOpen(false)}
+            onClick={() => close()}
             aria-modal="true"
             role="dialog"
           >
             {/* Close button */}
             <button
-              onClick={() => setIsOpen(false)}
+              onClick={() => close()}
               className="fixed top-6 right-6 p-2 rounded-full border border-border/10 bg-background/40 text-foreground/70 hover:text-foreground hover:bg-background/80 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-lg"
               aria-label="Close dialog"
             >

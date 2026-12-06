@@ -82,7 +82,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${cormorant.variable} ${dmSans.variable} font-sans bg-background text-foreground antialiased selection:bg-accent/20 selection:text-accent transition-colors duration-300`}
+        className={`${cormorant.variable} ${dmSans.variable} font-sans bg-background text-foreground antialiased selection:bg-accent/20 selection:text-accent`}
       >
         <ThemeProvider
           attribute="data-theme"
