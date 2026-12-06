@@ -11,6 +11,10 @@ import Reveal from "@/components/Reveal";
 //
 // It reveals on scroll like the rest of the page. The `.tile` look is only the stand-in until
 // the glass draws (and the look without WebGL2); once it draws, the glass replaces it.
+// The engine applies `dark` only while the tint colour itself is dark (the default black), so
+// clear glass on a dark page is a black tint at a low cover, not a white one.
+const DARK = { dark: { tint: 0.1, borderColor: "#ffffff", borderAlpha: 0.18 } };
+
 export default function LiquidCard({
   children,
   className = "",
@@ -32,8 +36,8 @@ export default function LiquidCard({
         // Shaded as if it were a button's height, so its rim and bevel match the buttons'
         // whatever the card's size (the engine scales them with the glass's height).
         restHeight={72}
-        // On a dark page: a dark tint, Apple's #161617 (no top-level tintColor: it would win here).
-        optics={{ dark: { tint: 0.55, tintColor: "#161617" } }}
+        // On a dark page: clear glass, not a dark fill, with a fine white line inside the rim.
+        optics={DARK}
       />
       {children}
     </Reveal>
