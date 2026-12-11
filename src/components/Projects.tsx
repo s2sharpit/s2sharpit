@@ -81,14 +81,14 @@ export default function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.title} source on GitHub`}
-                      className="glass glass-press grid place-items-center h-10 w-10 text-muted-text hover:text-accent [--radius:9999px]"
+                      className="glass glass-chip glass-press grid place-items-center h-10 w-10 text-muted-text hover:text-accent [--radius:9999px]"
                     >
                       <FaGithub className="h-4 w-4" />
                     </a>
                   )}
                   <span
                     aria-hidden="true"
-                    className="glass glass-accent grid place-items-center h-10 w-10 [--radius:9999px] transition-transform duration-700 [transition-timing-function:var(--spring-bouncy)] group-hover:scale-110"
+                    className="glass glass-chip glass-accent grid place-items-center h-10 w-10 [--radius:9999px] transition-transform duration-700 [transition-timing-function:var(--spring-bouncy)] group-hover:scale-110"
                   >
                     <LuArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>

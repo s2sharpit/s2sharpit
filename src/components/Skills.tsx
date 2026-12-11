@@ -53,7 +53,7 @@ export default function Skills() {
             style={{ ["--delay" as string]: `${idx * 70}ms` }}
           >
             <div className="flex items-center gap-3">
-              <span className="glass grid place-items-center h-10 w-10 text-accent [--radius:14px]">
+              <span className="glass glass-chip grid place-items-center h-10 w-10 text-accent [--radius:14px]">
                 <Icon className="h-[18px] w-[18px]" />
               </span>
               <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-foreground/90">

@@ -81,7 +81,7 @@ export default function Dock() {
     <div className="fixed inset-x-0 bottom-5 sm:bottom-auto sm:top-5 z-40 flex justify-center px-3 pointer-events-none">
       <nav
         aria-label="Sections"
-        className="glass pointer-events-auto flex items-center gap-1 p-1.5 [--radius:9999px]"
+        className="glass glass-refract pointer-events-auto flex items-center gap-1 p-1.5 [--radius:9999px]"
       >
         <a
           href="#top"

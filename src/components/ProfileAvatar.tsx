@@ -52,7 +52,7 @@ export default function ProfileAvatar({ src, alt }: ProfileAvatarProps) {
       {/* Profile Avatar Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="glass glass-press relative w-16 h-16 sm:w-20 sm:h-20 p-1 shrink-0 cursor-pointer group [--radius:9999px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+        className="glass glass-chip glass-press relative w-16 h-16 sm:w-20 sm:h-20 p-1 shrink-0 cursor-pointer group [--radius:9999px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
         aria-label="View profile picture in large size"
       >
         <div className="w-full h-full rounded-full overflow-hidden relative">
@@ -83,7 +83,7 @@ export default function ProfileAvatar({ src, alt }: ProfileAvatarProps) {
             {/* Close button */}
             <button
               onClick={() => setIsOpen(false)}
-              className="glass glass-press fixed top-6 right-6 p-2.5 text-foreground/80 hover:text-foreground cursor-pointer [--radius:9999px]"
+              className="glass glass-chip glass-press fixed top-6 right-6 p-2.5 text-foreground/80 hover:text-foreground cursor-pointer [--radius:9999px]"
               aria-label="Close dialog"
             >
               <svg

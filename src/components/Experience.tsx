@@ -52,7 +52,7 @@ export default function Experience() {
           >
             <span
               aria-hidden="true"
-              className="hidden md:block glass absolute -left-10 top-8 h-6 w-6 [--radius:9999px]"
+              className="hidden md:block glass glass-chip absolute -left-10 top-8 h-6 w-6 [--radius:9999px]"
             >
               <span className="absolute inset-[7px] rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
             </span>

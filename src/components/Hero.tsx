@@ -68,7 +68,7 @@ export default function Hero() {
           className="reveal lg:col-span-5"
           style={{ ["--delay" as string]: "260ms" }}
         >
-          <div className="glass p-6 sm:p-8 [--radius:36px]">
+          <div className="glass glass-refract p-6 sm:p-8 [--radius:36px]">
             <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-text">
               Currently
             </span>
@@ -90,14 +90,14 @@ export default function Hero() {
                 href="/cv"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass glass-accent glass-press group inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold [--radius:9999px]"
+                className="glass glass-chip glass-accent glass-press group inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold [--radius:9999px]"
               >
                 View curriculum vitae
                 <LuArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
               <a
                 href="mailto:s2sharpit@gmail.com"
-                className="glass glass-press inline-flex items-center gap-2 px-5 py-3 text-sm font-medium [--radius:9999px]"
+                className="glass glass-chip glass-press inline-flex items-center gap-2 px-5 py-3 text-sm font-medium [--radius:9999px]"
               >
                 Say hello
               </a>
@@ -113,7 +113,7 @@ export default function Hero() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="glass glass-press grid place-items-center h-11 w-11 text-muted-text hover:text-accent [--radius:9999px]"
+                      className="glass glass-chip glass-press grid place-items-center h-11 w-11 text-muted-text hover:text-accent [--radius:9999px]"
                     >
                       <Icon className="h-[18px] w-[18px]" />
                     </a>
@@ -128,7 +128,7 @@ export default function Hero() {
       <a
         href="#about"
         aria-label="Scroll to about"
-        className="hidden sm:grid glass glass-press absolute bottom-10 inset-x-0 mx-auto h-12 w-8 place-items-center text-muted-text [--radius:9999px]"
+        className="hidden sm:grid glass glass-chip glass-press absolute bottom-10 inset-x-0 mx-auto h-12 w-8 place-items-center text-muted-text [--radius:9999px]"
       >
         <LuArrowDown className="h-4 w-4 animate-bounce motion-reduce:animate-none" />
       </a>
