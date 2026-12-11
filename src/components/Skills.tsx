@@ -1,90 +1,75 @@
-"use client";
+import {
+  LuCode,
+  LuServer,
+  LuLayoutPanelTop,
+  LuDatabase,
+  LuCloud,
+} from "react-icons/lu";
+import SectionHeading from "./SectionHeading";
+
+const skillCategories = [
+  {
+    category: "Languages",
+    icon: LuCode,
+    skills: ["Java", "Python", "JavaScript", "TypeScript"],
+    span: "md:col-span-2",
+  },
+  {
+    category: "Backend",
+    icon: LuServer,
+    skills: ["Spring Boot", "Node.js", "FastAPI", "REST APIs", "Microservices", "JWT"],
+    span: "md:col-span-4",
+  },
+  {
+    category: "Frontend",
+    icon: LuLayoutPanelTop,
+    skills: ["Angular", "Flutter", "React", "Next.js", "TailwindCSS", "HTML5", "CSS3", "SSR"],
+    span: "md:col-span-4",
+  },
+  {
+    category: "Databases",
+    icon: LuDatabase,
+    skills: ["MySQL", "PostgreSQL", "MongoDB", "SQL"],
+    span: "md:col-span-2",
+  },
+  {
+    category: "DevOps & Cloud",
+    icon: LuCloud,
+    skills: ["Docker", "GitHub Actions", "CI/CD", "AWS (EC2, S3, IAM)", "Linux", "Git"],
+    span: "md:col-span-6",
+  },
+];
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      category: "Languages",
-      skills: ["Java", "Python", "JavaScript", "TypeScript"],
-    },
-    {
-      category: "Backend",
-      skills: [
-        "Spring Boot",
-        "Node.js",
-        "FastAPI",
-        "REST APIs",
-        "Microservices",
-        "JWT",
-      ],
-    },
-    {
-      category: "Frontend",
-      skills: [
-        "Angular",
-        "Flutter",
-        "React",
-        "Next.js",
-        "TailwindCSS",
-        "HTML5",
-        "CSS3",
-        "SSR",
-      ],
-    },
-    {
-      category: "Databases",
-      skills: ["MySQL", "PostgreSQL", "MongoDB", "SQL"],
-    },
-    {
-      category: "DevOps & Cloud",
-      skills: [
-        "Docker",
-        "GitHub Actions",
-        "CI/CD",
-        "AWS (EC2, S3, IAM)",
-        "Linux",
-        "Git",
-      ],
-    },
-  ];
-
   return (
-    <section
-      id="skills"
-      className="scroll-mt-24 lg:scroll-mt-36"
-      aria-label="Technical skills"
-    >
-      {/* Sticky Section Heading for Mobile */}
-      <div className="sticky top-0 z-20 -mx-6 mb-4 bg-background/80 px-6 py-5 backdrop-blur-md lg:hidden">
-        <h2 className="text-base sm:text-lg font-bold uppercase tracking-widest text-accent">
-          Skills
-        </h2>
-      </div>
+    <section id="skills" className="scroll-mt-28" aria-label="Technical skills">
+      <SectionHeading index="04" kicker="Toolkit" title="Skills" />
 
-      {/* Skills Layout */}
-      <div className="space-y-5">
-        {skillCategories.map((group, idx) => (
+      <div className="grid md:grid-cols-6 gap-5">
+        {skillCategories.map(({ category, icon: Icon, skills, span }, idx) => (
           <div
-            key={idx}
-            className="grid grid-cols-1 sm:grid-cols-4 sm:gap-6 items-start"
+            key={category}
+            className={`reveal glass glass-refract p-6 sm:p-7 [--radius:32px] ${span}`}
+            style={{ ["--delay" as string]: `${idx * 70}ms` }}
           >
-            {/* Category Title */}
-            <div className="mb-1.5 sm:mb-0">
-              <span className="text-xs font-bold uppercase tracking-widest text-muted-text font-sans pt-0.5 block">
-                {group.category}
+            <div className="flex items-center gap-3">
+              <span className="glass glass-chip grid place-items-center h-10 w-10 text-accent [--radius:14px]">
+                <Icon className="h-[18px] w-[18px]" />
               </span>
+              <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-foreground/90">
+                {category}
+              </h3>
             </div>
-
-            {/* Flex Wrap Skill Tags Column */}
-            <div className="sm:col-span-3 flex flex-wrap gap-2">
-              {group.skills.map((skill, sIdx) => (
-                <span
-                  key={sIdx}
-                  className="inline-flex items-center rounded-full border border-accent/15 bg-accent/10 px-3.5 py-1 text-xs font-medium text-accent/70 hover:bg-accent/15 hover:border-accent/30 hover:-translate-y-0.5 transition-all duration-300 select-none"
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="glass glass-chip glass-press px-3.5 py-1.5 text-[13px] font-medium text-foreground/85 hover:text-accent cursor-default select-none"
                 >
                   {skill}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>
