@@ -65,7 +65,7 @@ export default function Projects() {
           return (
             <article
               key={project.title}
-              className={`reveal glass glass-press group flex flex-col p-6 sm:p-8 [--radius:32px] ${
+              className={`reveal glass glass-refract glass-press group flex flex-col p-6 sm:p-8 [--radius:32px] ${
                 featured ? "md:col-span-2 md:p-10" : ""
               }`}
               style={{ ["--delay" as string]: `${(idx % 2) * 90}ms` }}

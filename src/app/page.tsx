@@ -23,7 +23,7 @@ export default function Home() {
         </main>
 
         <footer className="pb-28 sm:pb-12">
-          <div className="glass flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-4 text-center text-xs text-muted-text [--radius:28px] sm:[--radius:9999px]">
+          <div className="glass glass-refract flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-4 text-center text-xs text-muted-text [--radius:28px] sm:[--radius:9999px]">
             <span>Designed &amp; coded by Tushar Saini.</span>
             <span>Built with Next.js &amp; Tailwind CSS · liquid glass in SVG + CSS.</span>
           </div>

@@ -98,7 +98,7 @@ export default function Dock() {
           <li
             aria-hidden="true"
             ref={lensRef}
-            className={`glass glass-lens dock-lens absolute left-0 top-0 h-full [--radius:9999px] ${
+            className={`glass glass-lens glass-refract dock-lens absolute left-0 top-0 h-full [--radius:9999px] ${
               lens.visible ? "opacity-100" : "opacity-0"
             }`}
             style={{

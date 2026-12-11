@@ -14,7 +14,7 @@ export default function About() {
       <SectionHeading index="01" kicker="Intro" title="About" />
 
       <div className="grid lg:grid-cols-12 gap-5">
-        <div className="reveal glass lg:col-span-7 p-7 sm:p-10 [--radius:36px]">
+        <div className="reveal glass glass-refract lg:col-span-7 p-7 sm:p-10 [--radius:36px]">
           <div className="space-y-5 text-muted-text leading-relaxed text-[15px] sm:text-base text-pretty">
             <p>
               <span className="text-foreground font-medium">
@@ -57,7 +57,7 @@ export default function About() {
           {stats.map((s, i) => (
             <li
               key={s.value}
-              className="reveal glass glass-press p-5 sm:p-6 flex flex-col justify-between min-h-40"
+              className="reveal glass glass-refract glass-press p-5 sm:p-6 flex flex-col justify-between min-h-40"
               style={{ ["--delay" as string]: `${80 * (i + 1)}ms` }}
             >
               <span className="font-display text-5xl sm:text-6xl font-semibold tracking-tight text-foreground">

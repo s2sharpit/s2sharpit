@@ -57,7 +57,7 @@ export default function Experience() {
               <span className="absolute inset-[7px] rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
             </span>
 
-            <article className="glass glass-press group p-6 sm:p-8 [--radius:32px]">
+            <article className="glass glass-refract glass-press group p-6 sm:p-8 [--radius:32px]">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                 <div>
                   <h3 className="font-sans text-lg sm:text-xl font-semibold leading-snug">

@@ -1,21 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-
-/**
- * Edge displacement map. Red encodes horizontal offset, green vertical.
- * Mid-grey (128) is "no bend"; values ramp towards the rims so the glass
- * refracts strongest at its edges, like a thick slab of liquid.
- */
-function edgeMap(rim: number) {
-  const a = rim;
-  const b = 1 - rim;
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200' preserveAspectRatio='none'><defs><linearGradient id='r' x1='0' x2='1' y1='0' y2='0'><stop offset='0' stop-color='rgb(0,0,0)'/><stop offset='${a}' stop-color='rgb(128,0,0)'/><stop offset='${b}' stop-color='rgb(128,0,0)'/><stop offset='1' stop-color='rgb(255,0,0)'/></linearGradient><linearGradient id='g' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='rgb(0,0,0)'/><stop offset='${a}' stop-color='rgb(0,128,0)'/><stop offset='${b}' stop-color='rgb(0,128,0)'/><stop offset='1' stop-color='rgb(0,255,0)'/></linearGradient></defs><rect width='200' height='200' fill='url(#r)'/><rect width='200' height='200' fill='url(#g)' style='mix-blend-mode:screen'/></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
-const SOFT_MAP = edgeMap(0.12);
-const LENS_MAP = edgeMap(0.32);
+import { useEffect, useRef } from "react";
+import { startLiquidGlass } from "./liquidGlass";
 
 function supportsRefraction() {
   if (typeof window === "undefined") return false;
@@ -28,9 +14,15 @@ function supportsRefraction() {
 }
 
 export default function LiquidEnvironment() {
+  const defsRef = useRef<SVGDefsElement>(null);
+
   useEffect(() => {
     const root = document.documentElement;
-    if (supportsRefraction()) root.classList.add("liquid-ok");
+    let stopGlass: (() => void) | undefined;
+    if (supportsRefraction() && defsRef.current) {
+      root.classList.add("liquid-ok");
+      stopGlass = startLiquidGlass(defsRef.current);
+    }
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const fine = window.matchMedia("(pointer: fine)");
@@ -78,6 +70,7 @@ export default function LiquidEnvironment() {
       window.removeEventListener("pointermove", onMove);
       cancelAnimationFrame(frame);
       io.disconnect();
+      stopGlass?.();
     };
   }, []);
 
@@ -90,64 +83,7 @@ export default function LiquidEnvironment() {
         className="absolute pointer-events-none"
         style={{ position: "absolute" }}
       >
-        <defs>
-          {/* Soft slab: gentle bend at the rims, used by cards and panels */}
-          <filter
-            id="liquid-soft"
-            x="0"
-            y="0"
-            width="1"
-            height="1"
-            primitiveUnits="objectBoundingBox"
-            colorInterpolationFilters="sRGB"
-          >
-            <feImage
-              href={SOFT_MAP}
-              x="0"
-              y="0"
-              width="1"
-              height="1"
-              preserveAspectRatio="none"
-              result="map"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="map"
-              scale="-0.06"
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-
-          {/* Lens: thick droplet with a touch of chromatic dispersion */}
-          <filter
-            id="liquid-lens"
-            x="0"
-            y="0"
-            width="1"
-            height="1"
-            primitiveUnits="objectBoundingBox"
-            colorInterpolationFilters="sRGB"
-          >
-            <feImage
-              href={LENS_MAP}
-              x="0"
-              y="0"
-              width="1"
-              height="1"
-              preserveAspectRatio="none"
-              result="map"
-            />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="-0.22" xChannelSelector="R" yChannelSelector="G" result="dR" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="-0.25" xChannelSelector="R" yChannelSelector="G" result="dG" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale="-0.28" xChannelSelector="R" yChannelSelector="G" result="dB" />
-            <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
-            <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
-            <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
-            <feBlend in="r" in2="g" mode="screen" result="rg" />
-            <feBlend in="rg" in2="b" mode="screen" />
-          </filter>
-        </defs>
+        <defs ref={defsRef} />
       </svg>
 
       <div id="ambient" className="ambient" aria-hidden="true">

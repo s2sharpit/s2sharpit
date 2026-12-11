@@ -49,7 +49,7 @@ export default function Skills() {
         {skillCategories.map(({ category, icon: Icon, skills, span }, idx) => (
           <div
             key={category}
-            className={`reveal glass p-6 sm:p-7 [--radius:32px] ${span}`}
+            className={`reveal glass glass-refract p-6 sm:p-7 [--radius:32px] ${span}`}
             style={{ ["--delay" as string]: `${idx * 70}ms` }}
           >
             <div className="flex items-center gap-3">

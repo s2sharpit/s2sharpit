@@ -49,6 +49,9 @@
     --glass-rim-soft: oklch(1 0 0 / 0.08);
     --glass-shade: oklch(0 0 0 / 0.45);
     --glass-specular: oklch(1 0 0 / 0.16);
+    --glass-clear: oklch(1 0 0 / 0.012);
+    --glass-clear-strong: oklch(1 0 0 / 0.05);
+    --glass-edge: oklch(1 0 0 / 0.75);
     --glass-blur: 14px;
     --glass-saturate: 170%;
 
@@ -76,6 +79,9 @@
     --glass-rim-soft: oklch(0.2 0.03 260 / 0.08);
     --glass-shade: oklch(0.3 0.05 260 / 0.14);
     --glass-specular: oklch(1 0 0 / 0.6);
+    --glass-clear: oklch(1 0 0 / 0.12);
+    --glass-clear-strong: oklch(1 0 0 / 0.3);
+    --glass-edge: oklch(1 0 0 / 1);
 }
 
 @layer base {
@@ -146,11 +152,11 @@
 .ambient .caustics {
     position: absolute;
     inset: -10%;
-    opacity: 0.5;
+    opacity: 0.9;
     background-image:
-        repeating-linear-gradient(115deg, transparent 0 46px, oklch(1 0 0 / 0.035) 46px 47px),
-        repeating-linear-gradient(25deg, transparent 0 88px, oklch(1 0 0 / 0.025) 88px 89px);
-    mask-image: radial-gradient(ellipse at 50% 40%, black, transparent 75%);
+        repeating-linear-gradient(115deg, transparent 0 46px, oklch(1 0 0 / 0.05) 46px 47px),
+        repeating-linear-gradient(25deg, transparent 0 88px, oklch(1 0 0 / 0.035) 88px 89px);
+    mask-image: radial-gradient(ellipse at 50% 40%, black, transparent 85%);
 }
 
 [data-theme="light"] .ambient .caustics {
@@ -217,21 +223,16 @@
         0 24px 48px -24px var(--glass-shade),
         0 8px 16px -10px var(--glass-shade),
         inset 0 0 0 1px var(--glass-rim-soft),
-        inset 0 1px 0 0 var(--glass-rim),
-        inset 0 -10px 24px -18px oklch(1 0 0 / 0.25);
+        inset 1.5px 1.5px 0 -0.5px var(--glass-rim),
+        inset -1px -1px 0 -0.5px oklch(1 0 0 / 0.14),
+        inset 0 0 24px 0 oklch(1 0 0 / 0.05),
+        inset 0 -12px 28px -20px oklch(1 0 0 / 0.3);
 }
 
-/* Refraction: Chromium can run SVG filters inside backdrop-filter.
-   The class is added by LiquidEnvironment after feature detection.
-   It is costly, so only a few hero surfaces opt in with .glass-refract. */
+/* Refraction: on Chromium, liquidGlass.ts gives each .glass-refract surface
+   its own lens filter (set inline). Clear glass needs a lighter tint. */
 .liquid-ok .glass.glass-refract {
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) url(#liquid-soft);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) url(#liquid-soft);
-}
-
-.liquid-ok .glass.glass-lens {
-    -webkit-backdrop-filter: url(#liquid-lens) blur(2px) saturate(180%);
-    backdrop-filter: url(#liquid-lens) blur(2px) saturate(180%);
+    background: linear-gradient(160deg, var(--glass-clear-strong), var(--glass-clear) 50%, transparent 120%);
 }
 
 /* Rim light: a gradient hairline that is brighter on the lit edges */
@@ -244,10 +245,11 @@
     padding: 1px;
     background: linear-gradient(
         135deg,
-        oklch(1 0 0 / 0.55),
-        oklch(1 0 0 / 0.05) 30%,
-        oklch(1 0 0 / 0) 55%,
-        oklch(1 0 0 / 0.18) 100%
+        var(--glass-edge),
+        oklch(1 0 0 / 0.12) 22%,
+        oklch(1 0 0 / 0) 48%,
+        oklch(1 0 0 / 0.08) 72%,
+        oklch(1 0 0 / 0.45) 100%
     );
     -webkit-mask:
         linear-gradient(#000 0 0) content-box,
