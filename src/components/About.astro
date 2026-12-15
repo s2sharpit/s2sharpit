@@ -1,0 +1,10 @@
+---
+import MobileHeading from "./MobileHeading.astro";
+import { about } from "@/data/site";
+---
+<section id="about" class="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-labelledby="about-title">
+  <MobileHeading id="about-title" title="About" />
+  <div class="space-y-4">
+    {about.map((p) => <p>{p}</p>)}
+  </div>
+</section>

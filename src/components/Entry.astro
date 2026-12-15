@@ -1,0 +1,49 @@
+---
+// One row in the Experience / Projects lists: timeline column + details, whole card clickable on desktop.
+import Icon from "./Icon.astro";
+interface Props {
+  timeline: string;
+  datetime?: string;
+  title: string;
+  href: string;
+  subtitle?: string;
+  impact?: string;
+  description: string;
+  tags: string[];
+}
+const { timeline, datetime, title, href, subtitle, impact, description, tags } = Astro.props;
+---
+<li class="mb-12">
+<div class="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
+  <div class="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-foreground/[0.035] lg:group-hover:shadow-[inset_0_1px_0_0_var(--border)] lg:group-hover:drop-shadow-lg" aria-hidden="true"></div>
+  <header class="z-10 mt-1 mb-2 text-xs font-semibold uppercase tracking-wide text-muted-text sm:col-span-2">
+    <time datetime={datetime}>{timeline}</time>
+  </header>
+  <div class="z-10 sm:col-span-6">
+    <h3 class="font-sans font-medium leading-snug text-foreground">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group/link inline-flex items-baseline text-base font-medium leading-tight text-foreground hover:text-accent focus-visible:text-accent lg:group-hover:text-accent"
+      >
+        <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" aria-hidden="true"></span>
+        <span>
+          {title}
+          <Icon name="arrow" class="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform motion-reduce:transition-none group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 lg:group-hover:-translate-y-1 lg:group-hover:translate-x-1" />
+        </span>
+      </a>
+    </h3>
+    {subtitle && <p class="mt-1 text-sm text-muted-text">{subtitle}</p>}
+    {impact && <p class="mt-2 text-sm font-medium leading-normal text-foreground">{impact}</p>}
+    <p class="mt-2 text-sm leading-normal text-muted-text">{description}</p>
+    <ul class="mt-2 flex flex-wrap" aria-label="Technologies used">
+      {tags.map((t) => (
+        <li class="mr-1.5 mt-2">
+          <div class="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent">{t}</div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+</li>

@@ -1,0 +1,23 @@
+---
+import MobileHeading from "./MobileHeading.astro";
+import { skills } from "@/data/site";
+---
+<section id="skills" class="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-labelledby="skills-title">
+  <MobileHeading id="skills-title" title="Skills" />
+  <dl class="space-y-6">
+    {skills.map((g) => (
+      <div class="grid grid-cols-1 sm:grid-cols-4 sm:gap-6 items-start">
+        <dt class="mb-1.5 sm:mb-0 text-xs font-semibold uppercase tracking-widest text-foreground font-sans pt-1.5">{g.category}</dt>
+        <dd class="sm:col-span-3">
+          <ul class="-mt-2 flex flex-wrap">
+            {g.items.map((s) => (
+              <li class="mr-1.5 mt-2">
+                <div class="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent">{s}</div>
+              </li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
