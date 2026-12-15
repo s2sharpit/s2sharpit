@@ -16,11 +16,5 @@ pnpm-debug.log*
 # env files
 .env*
 
-# vercel
-.vercel
-
-# AI
-.antigravitycli
-
 # cloudflare
 .wrangler/

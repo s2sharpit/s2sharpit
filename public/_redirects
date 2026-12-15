@@ -4,8 +4,9 @@
 /resume/pdf https://drive.google.com/file/d/16Bn8xX8vIYZ4tNV3Axu7T6dLeI4-dXQG/preview  302
 /cv         https://docs.google.com/document/d/1eG32Z_PVWRdhVLKTkvZNBSxhu6dn8tGyURIhKk14OUY/preview  302
 /resume     https://docs.google.com/document/d/1eG32Z_PVWRdhVLKTkvZNBSxhu6dn8tGyURIhKk14OUY/preview  302
-/png        /s2sharpit.png  302
-/dp         /s2sharpit.png  200
-/pfp        /s2sharpit.png  200
-/avatar     /s2sharpit.png  200
-/headshot   /s2sharpit.png  200
+/png        /s2sharpit.jpg  302
+/s2sharpit.png /s2sharpit.jpg 301
+/dp         /s2sharpit.jpg  200
+/pfp        /s2sharpit.jpg  200
+/avatar     /s2sharpit.jpg  200
+/headshot   /s2sharpit.jpg  200
