@@ -187,21 +187,34 @@ const showAvatar = true;
   addEventListener("resize", update);
   update();
 
-  // Cursor spotlight on desktop.
-  // The layer spans the whole page on desktop (absolute), so it follows page coordinates.
+  // Spotlight. With a mouse it follows the cursor. On touch screens it rests near
+  // the top of the viewport and moves to wherever the finger is.
+  // The layer is fixed below lg (viewport coordinates) and absolute at lg and up
+  // (page coordinates), so pick the matching coordinates from its position.
   const spot = document.getElementById("spotlight");
-  if (spot && matchMedia("(pointer: fine)").matches) {
+  if (spot) {
     let frame = 0;
-    addEventListener(
-      "pointermove",
-      (e) => {
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => {
-          spot.style.setProperty("--mouse-x", `${e.pageX}px`);
-          spot.style.setProperty("--mouse-y", `${e.pageY}px`);
-        });
-      },
-      { passive: true },
-    );
+    const move = (x: number, y: number) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const fixed = getComputedStyle(spot).position === "fixed";
+        spot.style.setProperty("--mouse-x", `${x + (fixed ? 0 : scrollX)}px`);
+        spot.style.setProperty("--mouse-y", `${y + (fixed ? 0 : scrollY)}px`);
+      });
+    };
+
+    if (matchMedia("(pointer: fine)").matches) {
+      addEventListener("pointermove", (e) => move(e.clientX, e.clientY), { passive: true });
+    } else {
+      const rest = () => move(innerWidth * 0.75, innerHeight * 0.2);
+      const touch = (e: TouchEvent) => {
+        const t = e.touches[0];
+        if (t) move(t.clientX, t.clientY);
+      };
+      rest();
+      addEventListener("resize", rest);
+      addEventListener("touchstart", touch, { passive: true });
+      addEventListener("touchmove", touch, { passive: true });
+    }
   }
 </script>
