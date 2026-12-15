@@ -1,7 +1,7 @@
 ---
 import "@/styles/global.css";
-import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
-import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import displayFont from "@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url";
+import sansFont from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 import { site, socials, experience } from "@/data/site";
 
 interface Props {
@@ -31,7 +31,7 @@ const personLd = {
 };
 ---
 <!doctype html>
-<html lang="en-IN" data-theme="dark">
+<html lang="en-IN" data-theme="dark" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -70,7 +70,7 @@ const personLd = {
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
 
     <script is:inline>
       // Set the theme before first paint so there is no flash. Same storage key as the old site.
@@ -87,15 +87,13 @@ const personLd = {
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
   </head>
-  <body class="min-h-dvh antialiased">
+  <body class="font-sans bg-background text-foreground antialiased transition-colors duration-300">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
     >
       Skip to content
     </a>
-    <div class="glow" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
     <slot />
   </body>
 </html>

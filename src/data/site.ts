@@ -12,7 +12,6 @@ export const site = {
     "Tushar Saini is a software engineer building AI-augmented, full-stack systems with Angular, Spring Boot, Next.js and FastAPI. Based in Hyderabad, India.",
   email: "s2sharpit@gmail.com",
   cv: "/cv",
-  availability: "Open to backend, full-stack & AI engineering roles",
   keywords: [
     "s2sharpit",
     "Tushar Saini",
@@ -40,13 +39,6 @@ export const about = [
   "Software engineer with hands-on experience across full-stack development, agentic AI systems, and automated deployment pipelines. Currently at Capgemini, engineering modules for an enterprise insurance platform that serves 13 million users. Outside of that, I independently architect AI-powered platforms that connect large language models, microservices, and CI/CD infrastructure — built to be production-ready from day one, not just demo-ready.",
   "I think at the product level before writing a line of code. My focus is on systems that are scalable, AI-augmented, and maintainable — not just functional.",
   "Open to backend, full-stack, and AI engineering roles where I can contribute meaningfully from day one.",
-];
-
-export const stats = [
-  { value: "13M+", label: "users on the insurance platform I build for" },
-  { value: "#12", label: "of 1,000+ contributors in GSSoC ’23" },
-  { value: "100+", label: "pull requests merged in open source" },
-  { value: "10+", label: "repositories shipped features to" },
 ];
 
 export const experience = [
@@ -106,8 +98,8 @@ export const projects: Project[] = [
       "Built a full-stack platform enabling students to create portfolios, showcase projects with GitHub API-enriched metadata (descriptions, languages, topics, collaborators), and discover peers via search and filters. Shipped a likes / engagement system to surface trending work, driving platform interactivity and user retention.",
   },
   {
-    name: "Drug Addiction Risk Prediction",
-    summary: "ML Classification Model",
+    name: "Drug Addiction Risk Prediction Model",
+    summary: "ML Classification",
     timeline: "Feb – Jun 2025",
     techstack: ["Python", "Scikit-learn", "Pandas", "Matplotlib"],
     source: "https://github.com/s2sharpit/drug-addiction",
@@ -135,9 +127,8 @@ export const skills = [
 ];
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
+  { label: "about", href: "#about" },
+  { label: "experience", href: "#experience" },
+  { label: "projects", href: "#projects" },
+  { label: "skills", href: "#skills" },
 ];

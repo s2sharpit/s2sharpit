@@ -1,0 +1,46 @@
+---
+// One row in the Experience / Projects lists: timeline column + details, whole card clickable on desktop.
+import Icon from "./Icon.astro";
+interface Props {
+  timeline: string;
+  datetime?: string;
+  title: string;
+  href: string;
+  subtitle?: string;
+  description: string;
+  tags: string[];
+}
+const { timeline, datetime, title, href, subtitle, description, tags } = Astro.props;
+---
+<li class="group grid grid-cols-1 md:grid-cols-12 gap-4 transition-all duration-300 lg:group-hover/list:opacity-50 lg:hover:opacity-100! lg:hover:bg-accent/2 p-4 -mx-4 rounded-lg lg:relative">
+  <div class="md:col-span-3">
+    <time datetime={datetime} class="text-[11px] font-mono uppercase tracking-wider text-muted-text">{timeline}</time>
+  </div>
+  <div class="md:col-span-9 space-y-3">
+    <div>
+      <h3 class="font-sans font-medium text-foreground text-base leading-snug">
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-baseline group/link text-foreground hover:text-accent focus-visible:text-accent font-semibold leading-tight"
+        >
+          <span class="inline-block">
+            {title}
+            <Icon name="arrow" class="inline-block h-3.5 w-3.5 shrink-0 transition-transform duration-300 translate-y-px ml-1 text-muted-text group-hover/link:text-accent group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+          </span>
+          <span class="absolute inset-0 hidden lg:block" aria-hidden="true"></span>
+        </a>
+      </h3>
+      {subtitle && <p class="text-xs text-muted-text mt-0.5">{subtitle}</p>}
+    </div>
+    <p class="text-muted-text text-sm leading-relaxed text-justify">{description}</p>
+    <ul class="flex flex-wrap gap-2 pt-2" aria-label="Technologies used">
+      {tags.map((t) => (
+        <li class="inline-flex items-center rounded-full border border-accent/15 bg-accent/10 px-3.5 py-1 text-xs font-medium text-accent hover:bg-accent/15 hover:border-accent/30 hover:-translate-y-0.5 transition-all duration-300 select-none">
+          {t}
+        </li>
+      ))}
+    </ul>
+  </div>
+</li>

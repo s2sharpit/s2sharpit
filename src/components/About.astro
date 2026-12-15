@@ -1,23 +1,26 @@
 ---
-import Section from "./Section.astro";
+import MobileHeading from "./MobileHeading.astro";
 import Icon from "./Icon.astro";
 import { about, site } from "@/data/site";
-const [lead, ...rest] = about;
 ---
-<Section id="about" index="01" title="About" kicker="Who I am">
-  <div class="reveal space-y-6">
-    <p class="text-pretty font-display text-xl leading-[1.35] font-medium tracking-[-0.01em] sm:text-3xl sm:leading-[1.3]">
-      {lead}
-    </p>
-    {rest.map((p) => <p class="max-w-2xl text-pretty text-lg leading-relaxed text-muted">{p}</p>)}
-    <a
-      href={site.cv}
-      target="_blank"
-      rel="noopener"
-      class="group mt-4 inline-flex items-center gap-2 text-base font-semibold text-fg hover:text-accent"
-    >
-      <span class="link-u">View curriculum vitae</span>
-      <Icon name="arrow" class="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-    </a>
+<section id="about" class="scroll-mt-24 lg:scroll-mt-36" aria-labelledby="about-title">
+  <MobileHeading id="about-title" title="About" />
+  <div class="space-y-6">
+    <div class="text-muted-text font-sans text-sm md:text-base leading-relaxed text-justify">
+      {about.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="pt-4">
+      <a
+        href={site.cv}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-baseline group/link text-foreground hover:text-accent font-medium text-sm transition-colors duration-300"
+      >
+        <span class="inline-block">
+          View curriculum vitae
+          <Icon name="arrow" class="inline-block h-3.5 w-3.5 shrink-0 transition-transform duration-300 translate-y-px ml-1 text-muted-text group-hover/link:text-accent group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+        </span>
+      </a>
+    </div>
   </div>
-</Section>
+</section>

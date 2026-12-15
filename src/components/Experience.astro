@@ -1,37 +1,21 @@
 ---
-import Section from "./Section.astro";
-import Icon from "./Icon.astro";
+import MobileHeading from "./MobileHeading.astro";
+import Entry from "./Entry.astro";
 import { experience } from "@/data/site";
 ---
-<Section id="experience" index="02" title="Experience" kicker="Where I’ve worked">
-  <ol class="relative space-y-4">
+<section id="experience" class="scroll-mt-24 lg:scroll-mt-36" aria-labelledby="experience-title">
+  <MobileHeading id="experience-title" title="Experience" />
+  <ol class="group/list flex flex-col space-y-12">
     {experience.map((job) => (
-      <li class="reveal group relative rounded-3xl border border-line p-6 transition-colors duration-300 hover:border-accent/40 hover:bg-surface/50 sm:p-8">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <p class="eyebrow">
-            <time datetime={job.start}>{job.timeline}</time>
-            <span class="mx-2 text-faint" aria-hidden="true">·</span>
-            {job.location}
-          </p>
-        </div>
-        <h3 class="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
-          {job.role}
-          <span class="text-muted"> at </span>
-          <a
-            href={job.companyUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-baseline gap-1 text-fg after:absolute after:inset-0 after:rounded-3xl after:content-[''] hover:text-accent"
-          >
-            {job.company}
-            <Icon name="arrow" class="size-5 self-center text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
-          </a>
-        </h3>
-        <p class="mt-4 max-w-3xl text-pretty leading-relaxed text-muted">{job.description}</p>
-        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-          {job.skills.map((s) => <li class="tag">{s}</li>)}
-        </ul>
-      </li>
+      <Entry
+        timeline={job.timeline}
+        datetime={job.start}
+        title={`${job.role} · ${job.company}`}
+        href={job.companyUrl}
+        subtitle={job.location}
+        description={job.description}
+        tags={job.skills}
+      />
     ))}
   </ol>
-</Section>
+</section>

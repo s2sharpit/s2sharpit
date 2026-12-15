@@ -1,46 +1,19 @@
 ---
-import Section from "./Section.astro";
-import Icon from "./Icon.astro";
+import MobileHeading from "./MobileHeading.astro";
+import Entry from "./Entry.astro";
 import { projects } from "@/data/site";
 ---
-<Section id="projects" index="03" title="Projects" kicker="Selected work">
-  <ol class="border-t border-line">
-    {projects.map((p, i) => {
-      const primary = p.live ?? p.source!;
-      return (
-        <li class="reveal group relative grid gap-x-8 gap-y-4 border-b border-line py-10 sm:grid-cols-[5.5rem_1fr]">
-          <span class="outline-num font-display text-6xl leading-none font-bold tracking-tight transition-[color,-webkit-text-stroke] duration-500 group-hover:text-accent group-hover:[-webkit-text-stroke-color:var(--accent)]" aria-hidden="true">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <div>
-            <p class="eyebrow">{p.timeline}</p>
-            <h3 class="mt-3 font-display text-3xl leading-[1.05] font-bold tracking-[-0.035em] sm:text-[2.75rem]">
-              <a href={primary} target="_blank" rel="noopener" class="transition-colors hover:text-accent">
-                {p.name}
-              </a>
-              <span class="mt-1 block text-xl font-medium tracking-[-0.01em] text-muted sm:text-2xl">{p.summary}</span>
-            </h3>
-            <p class="mt-5 max-w-3xl text-pretty leading-relaxed text-muted">{p.description}</p>
-            <ul class="mt-6 flex flex-wrap gap-2" aria-label={`${p.name} technologies`}>
-              {p.techstack.map((t) => <li class="tag">{t}</li>)}
-            </ul>
-            <div class="mt-7 flex flex-wrap gap-3 text-sm font-semibold">
-              {p.live && (
-                <a href={p.live} target="_blank" rel="noopener" class="group/l inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-bg transition hover:bg-accent hover:text-accent-ink" aria-label={`Visit ${p.name} live site`}>
-                  Live site
-                  <Icon name="arrow" class="size-4 transition-transform group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5" />
-                </a>
-              )}
-              {p.source && (
-                <a href={p.source} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 transition-colors hover:border-accent hover:text-accent" aria-label={`View ${p.name} source on GitHub`}>
-                  <Icon name="github" class="size-4" />
-                  Source
-                </a>
-              )}
-            </div>
-          </div>
-        </li>
-      );
-    })}
+<section id="projects" class="scroll-mt-24 lg:scroll-mt-36" aria-labelledby="projects-title">
+  <MobileHeading id="projects-title" title="Projects" />
+  <ol class="group/list flex flex-col space-y-12">
+    {projects.map((p) => (
+      <Entry
+        timeline={p.timeline}
+        title={`${p.name} — ${p.summary}`}
+        href={(p.live ?? p.source)!}
+        description={p.description}
+        tags={p.techstack}
+      />
+    ))}
   </ol>
-</Section>
+</section>

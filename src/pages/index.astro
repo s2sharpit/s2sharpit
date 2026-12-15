@@ -1,25 +1,27 @@
 ---
 import Base from "@/layouts/Base.astro";
-import Header from "@/components/Header.astro";
-import Hero from "@/components/Hero.astro";
-import Marquee from "@/components/Marquee.astro";
+import Sidebar from "@/components/Sidebar.astro";
 import About from "@/components/About.astro";
 import Experience from "@/components/Experience.astro";
 import Projects from "@/components/Projects.astro";
 import Skills from "@/components/Skills.astro";
-import Contact from "@/components/Contact.astro";
 import Footer from "@/components/Footer.astro";
 ---
 <Base>
-  <Header />
-  <main id="main" class="relative z-10">
-    <Hero />
-    <Marquee />
-    <About />
-    <Experience />
-    <Projects />
-    <Skills />
-    <Contact />
-  </main>
-  <Footer />
+  <div class="relative min-h-screen bg-background text-foreground transition-colors duration-300">
+    <div id="spotlight" class="spotlight pointer-events-none fixed inset-0 z-30 hidden lg:block" aria-hidden="true"></div>
+
+    <div class="mx-auto min-h-screen max-w-7xl px-6 py-12 font-sans md:px-12 md:py-20 lg:px-12 xl:px-16 lg:py-0">
+      <div class="lg:flex lg:justify-between lg:gap-8">
+        <Sidebar />
+        <main id="main" class="pt-24 lg:w-1/2 lg:pt-20 lg:pb-24 flex flex-col space-y-20 lg:space-y-24">
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Footer />
+        </main>
+      </div>
+    </div>
+  </div>
 </Base>

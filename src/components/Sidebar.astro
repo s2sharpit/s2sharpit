@@ -1,0 +1,175 @@
+---
+import { Image } from "astro:assets";
+import avatar from "@/assets/s2sharpit.jpg";
+import Icon from "./Icon.astro";
+import { nav, site, socials } from "@/data/site";
+---
+<header class="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:pt-20 lg:pb-12">
+  <div>
+    <!-- Profile avatar: opens a larger photo in a native dialog -->
+    <button
+      type="button"
+      id="avatar-open"
+      class="mb-4 relative block w-20 h-20 rounded-full overflow-hidden border border-accent/20 p-0.5 bg-background shrink-0 cursor-pointer group hover:scale-105 hover:border-accent hover:shadow-[0_0_15px_var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300 ease-out"
+      aria-haspopup="dialog"
+      aria-controls="avatar-dialog"
+      aria-label="View profile picture in large size"
+    >
+      <span class="block w-full h-full rounded-full overflow-hidden">
+        <Image
+          src={avatar}
+          alt=""
+          width={80}
+          height={80}
+          densities={[1, 2]}
+          loading="eager"
+          fetchpriority="high"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+      </span>
+    </button>
+
+    <h1 class="text-5xl sm:text-6xl font-bold font-display tracking-tight text-foreground">{site.name}</h1>
+    <p class="text-foreground font-sans font-medium text-base sm:text-lg mt-2">{site.role}</p>
+    <p class="text-muted-text font-sans text-sm mt-1">{site.location}</p>
+    <p class="text-muted-text text-sm sm:text-base max-w-xs mt-2.5 leading-relaxed font-sans font-normal italic text-pretty">
+      Full-stack engineer. AI systems builder. High bias for action
+    </p>
+
+    <!-- Desktop scroll-spy menu -->
+    <nav class="hidden lg:block mt-8" aria-label="Table of contents">
+      <ul class="flex flex-col space-y-1 w-max">
+        {nav.map((item, i) => (
+          <li>
+            <a
+              href={item.href}
+              data-spy={item.href.slice(1)}
+              aria-current={i === 0 ? "true" : undefined}
+              class="group flex items-center py-1.5 transition-all duration-300"
+            >
+              <span class="mr-4 h-px w-8 bg-muted-text/40 transition-all duration-300 group-hover:w-16 group-hover:bg-foreground group-aria-[current]:w-16 group-aria-[current]:bg-accent"></span>
+              <span class="text-xs uppercase font-bold tracking-widest text-muted-text transition-all duration-300 group-hover:text-foreground group-aria-[current]:text-accent">
+                {item.label}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Socials and theme toggle -->
+  <div class="mt-8 lg:mt-0 flex items-center justify-between lg:justify-start lg:gap-8">
+    <ul class="flex items-center space-x-6" aria-label="Social media links">
+      {socials.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            target={s.href.startsWith("http") ? "_blank" : undefined}
+            rel={s.href.startsWith("http") ? "me noopener noreferrer" : undefined}
+            class="block text-muted-text hover:text-accent transition-colors duration-300"
+            aria-label={s.label}
+          >
+            <Icon name={s.icon} class="w-6 h-6" />
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <button
+      id="theme-toggle"
+      type="button"
+      class="group flex items-center justify-center p-2 rounded-full border border-border bg-accent/3 text-muted-text hover:text-accent hover:border-accent/30 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer select-none"
+      aria-label="Switch to light theme"
+    >
+      <Icon name="sun" class="w-5 h-5 hidden dark:block transition-transform duration-500 group-hover:rotate-45" />
+      <Icon name="moon" class="w-5 h-5 block dark:hidden transition-transform duration-500 group-hover:-rotate-12" />
+    </button>
+  </div>
+</header>
+
+<dialog id="avatar-dialog" class="lightbox" aria-label="Profile picture of Tushar Saini" closedby="any">
+  <form method="dialog">
+    <button
+      class="fixed top-6 right-6 z-10 p-2 rounded-full border border-border bg-background/40 text-foreground/70 hover:text-foreground hover:bg-background/80 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-lg"
+      aria-label="Close dialog"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </form>
+  <Image
+    src={avatar}
+    alt="Tushar Saini"
+    width={900}
+    height={900}
+    widths={[450, 900]}
+    sizes="(max-width: 640px) 320px, (max-width: 768px) 400px, 450px"
+    loading="lazy"
+    class="aspect-square w-full rounded-2xl border border-border object-cover shadow-2xl"
+  />
+</dialog>
+
+<script>
+  const root = document.documentElement;
+
+  // Theme toggle (same localStorage key as the Next.js site).
+  const toggle = document.getElementById("theme-toggle")!;
+  const label = () =>
+    toggle.setAttribute("aria-label", `Switch to ${root.dataset.theme === "dark" ? "light" : "dark"} theme`);
+  label();
+  toggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    label();
+  });
+
+  // Avatar lightbox; locks page scroll while open.
+  const dialog = document.getElementById("avatar-dialog") as HTMLDialogElement;
+  document.getElementById("avatar-open")!.addEventListener("click", () => {
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+  });
+  dialog.addEventListener("close", () => (document.body.style.overflow = ""));
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  // Scroll spy for the desktop menu.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>("[data-spy]")].map((a) => [a.dataset.spy!, a]),
+  );
+  const spy = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.find((e) => e.isIntersecting);
+      if (!visible) return;
+      links.forEach((a, id) =>
+        id === visible.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"),
+      );
+    },
+    { rootMargin: "-25% 0px -55% 0px", threshold: 0.1 },
+  );
+  links.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  // Cursor spotlight on desktop.
+  const spot = document.getElementById("spotlight");
+  if (spot && matchMedia("(pointer: fine)").matches) {
+    let frame = 0;
+    addEventListener(
+      "pointermove",
+      (e) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          spot.style.setProperty("--mouse-x", `${e.clientX}px`);
+          spot.style.setProperty("--mouse-y", `${e.clientY}px`);
+        });
+      },
+      { passive: true },
+    );
+  }
+</script>
