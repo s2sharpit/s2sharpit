@@ -1,0 +1,163 @@
+---
+import { Image } from "astro:assets";
+import avatar from "@/assets/s2sharpit.jpg";
+import Icon from "./Icon.astro";
+import { site, socials, stats } from "@/data/site";
+
+const ring = "Available for backend · full-stack · AI roles · ";
+---
+<section id="top" class="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-10 pt-28 sm:px-8 lg:pb-14">
+  <div class="flex flex-col-reverse gap-10 lg:flex-row lg:items-end lg:justify-between">
+    <div class="min-w-0">
+      <p class="eyebrow fade-in mb-6 flex flex-wrap items-center gap-x-3 gap-y-1" style="--i:0">
+        <span class="inline-flex items-center gap-2 text-fg">
+          <span class="relative flex size-2">
+            <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden"></span>
+            <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
+          </span>
+          {site.role}
+        </span>
+        <span aria-hidden="true" class="text-faint">/</span>
+        <span>{site.location}</span>
+        <span aria-hidden="true" class="hidden text-faint sm:inline">/</span>
+        <span class="hidden sm:inline"><time id="local-time" data-tz={site.timeZone}>IST</time></span>
+      </p>
+
+      <h1 class="font-display text-[clamp(4.25rem,15.5vw,13.5rem)] leading-[0.84] font-extrabold tracking-[-0.055em]">
+        <span class="mask-line" style="--i:0"><span>Tushar</span></span>
+        <span class="mask-line" style="--i:1">
+          <span>Saini<span class="text-accent">.</span></span>
+        </span>
+      </h1>
+    </div>
+
+    <!-- Avatar with rotating ring; opens a larger photo. -->
+    <div class="fade-in shrink-0 self-start lg:mb-6 lg:self-end" style="--i:2">
+      <button
+        type="button"
+        id="avatar-open"
+        class="group relative grid size-36 cursor-zoom-in place-items-center rounded-full sm:size-44 lg:size-56"
+        aria-haspopup="dialog"
+        aria-controls="avatar-dialog"
+        aria-label="View a larger photo of Tushar Saini"
+      >
+        <svg viewBox="0 0 200 200" class="spin-slow absolute inset-0 size-full text-muted motion-reduce:animate-none" aria-hidden="true">
+          <defs>
+            <path id="ring-path" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0" />
+          </defs>
+          <text class="fill-current font-mono text-[12.5px] tracking-[0.2em] uppercase">
+            <textPath href="#ring-path" textLength="535">{ring}</textPath>
+          </text>
+        </svg>
+        <Image
+          src={avatar}
+          alt=""
+          width={120}
+          height={120}
+          densities={[1, 2]}
+          loading="eager"
+          fetchpriority="high"
+          class="size-[64%] rounded-full object-cover ring-1 ring-line grayscale-[35%] transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+        />
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-10 grid gap-8 border-t border-line pt-8 lg:mt-14 lg:grid-cols-12">
+    <p class="fade-in text-pretty text-xl leading-snug text-fg sm:text-2xl lg:col-span-5" style="--i:3">
+      {site.tagline}{" "}
+      <span class="text-muted">
+        I build AI-augmented, production-ready systems across Angular, Spring Boot, Next.js and FastAPI.
+      </span>
+    </p>
+
+    <dl class="fade-in grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:col-span-7 lg:pl-8" style="--i:4">
+      {stats.map((s) => (
+        <div>
+          <dt class="sr-only">{s.label}</dt>
+          <dd>
+            <span class="block font-display text-4xl font-bold tracking-tight sm:text-5xl">{s.value}</span>
+            <span class="mt-1 block text-sm leading-snug text-muted" aria-hidden="true">{s.label}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="fade-in mt-10 flex flex-wrap items-center gap-3" style="--i:5">
+    <a
+      href="#projects"
+      class="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink transition hover:brightness-110"
+    >
+      See selected work
+      <Icon name="arrow" class="size-4 rotate-90 transition-transform group-hover:translate-y-0.5" />
+    </a>
+    <a
+      href={`mailto:${site.email}`}
+      class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
+    >
+      Get in touch
+    </a>
+    <ul class="ml-auto hidden items-center gap-1 sm:flex" aria-label="Social profiles">
+      {socials.map((s) => (
+        <li>
+          <a
+            href={s.href}
+            target={s.href.startsWith("http") ? "_blank" : undefined}
+            rel={s.href.startsWith("http") ? "me noopener" : undefined}
+            class="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-accent"
+            aria-label={s.label}
+          >
+            <Icon name={s.icon} class="size-[18px]" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<dialog id="avatar-dialog" class="lightbox" aria-label="Photo of Tushar Saini" closedby="any">
+  <form method="dialog">
+    <button
+      class="fixed right-5 top-5 grid size-11 place-items-center rounded-full bg-bg/80 text-fg ring-1 ring-line backdrop-blur transition hover:text-accent"
+      aria-label="Close photo"
+    >
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </form>
+  <Image
+    src={avatar}
+    alt="Tushar Saini"
+    width={896}
+    height={896}
+    widths={[448, 896]}
+    sizes="(max-width: 520px) 90vw, 448px"
+    loading="lazy"
+    class="aspect-square w-full rounded-3xl object-cover shadow-2xl ring-1 ring-line"
+  />
+</dialog>
+
+<script>
+  const dialog = document.getElementById("avatar-dialog") as HTMLDialogElement;
+  document.getElementById("avatar-open")!.addEventListener("click", () => dialog.showModal());
+  // Close on backdrop click for browsers without `closedby`.
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  // Live local time in Hyderabad.
+  const time = document.getElementById("local-time") as HTMLTimeElement;
+  const fmt = new Intl.DateTimeFormat("en-IN", {
+    timeZone: time.dataset.tz,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+  });
+  const tick = () => {
+    time.textContent = `${fmt.format(new Date()).toUpperCase()} IST`;
+  };
+  tick();
+  setInterval(tick, 30_000);
+</script>

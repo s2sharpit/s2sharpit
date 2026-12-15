@@ -1,0 +1,15 @@
+---
+import Base from "@/layouts/Base.astro";
+---
+<Base title="Page not found" description="This page doesn’t exist." noindex>
+  <main id="main" class="relative z-10 mx-auto grid min-h-dvh max-w-7xl content-center px-5 sm:px-8">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="mt-4 font-display text-[clamp(4rem,16vw,12rem)] leading-[0.85] font-extrabold tracking-[-0.05em]">
+      Lost<span class="text-accent">.</span>
+    </h1>
+    <p class="mt-6 max-w-md text-lg text-muted">The page you’re looking for doesn’t exist or has moved.</p>
+    <a href="/" class="mt-8 inline-flex w-fit items-center rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink">
+      Back home
+    </a>
+  </main>
+</Base>

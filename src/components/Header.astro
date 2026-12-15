@@ -1,0 +1,104 @@
+---
+import Icon from "./Icon.astro";
+import { nav, site } from "@/data/site";
+---
+<header
+  id="top-bar"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-300 data-[scrolled]:border-line data-[scrolled]:bg-bg/75 data-[scrolled]:backdrop-blur-lg"
+>
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+    <a href="#top" class="group flex items-center gap-2 font-display text-lg font-extrabold tracking-tight" aria-label={`${site.name}, back to top`}>
+      <span>ts</span><span class="size-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150"></span>
+    </a>
+
+    <nav aria-label="Sections" class="hidden md:block">
+      <ul class="flex items-center gap-1 text-sm">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-spy={item.href.slice(1)}
+              class="rounded-full px-3.5 py-1.5 text-muted transition-colors hover:text-fg aria-[current=true]:bg-surface aria-[current=true]:text-fg"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={site.cv}
+        target="_blank"
+        rel="noopener"
+        class="hidden rounded-full border border-line px-4 py-1.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent sm:inline-flex"
+      >
+        Résumé
+      </a>
+      <button
+        id="theme-toggle"
+        type="button"
+        class="grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
+        aria-label="Switch to light theme"
+      >
+        <Icon name="sun" class="size-[18px] dark:block hidden" />
+        <Icon name="moon" class="size-[18px] dark:hidden block" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme-toggle")!;
+  const label = () =>
+    toggle.setAttribute("aria-label", `Switch to ${root.dataset.theme === "dark" ? "light" : "dark"} theme`);
+  label();
+  toggle.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    label();
+  });
+
+  // Solid bar once the page scrolls.
+  const bar = document.getElementById("top-bar")!;
+  const onScroll = () => bar.toggleAttribute("data-scrolled", scrollY > 24);
+  onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
+
+  // Scroll spy: mark the nav link of the section in view.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>("[data-spy]")].map((a) => [a.dataset.spy!, a]),
+  );
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        links.forEach((a, id) => a.setAttribute("aria-current", String(id === entry.target.id)));
+      }
+    },
+    { rootMargin: "-40% 0px -55% 0px" },
+  );
+  links.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  // Cursor glow, fine pointers only, throttled to animation frames.
+  if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let frame = 0;
+    addEventListener(
+      "pointermove",
+      (e) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          root.style.setProperty("--mx", `${e.clientX}px`);
+          root.style.setProperty("--my", `${e.clientY}px`);
+        });
+      },
+      { passive: true },
+    );
+  }
+</script>

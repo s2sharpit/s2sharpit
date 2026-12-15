@@ -1,0 +1,18 @@
+---
+import Section from "./Section.astro";
+import { skills } from "@/data/site";
+---
+<Section id="skills" index="04" title="Skills" kicker="Toolbox">
+  <dl class="divide-y divide-line border-y border-line">
+    {skills.map((g) => (
+      <div class="reveal grid gap-4 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
+        <dt class="font-display text-xl font-semibold tracking-tight">{g.category}</dt>
+        <dd>
+          <ul class="flex flex-wrap gap-2">
+            {g.items.map((s) => <li class="tag hover:border-accent/50 hover:text-fg">{s}</li>)}
+          </ul>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</Section>

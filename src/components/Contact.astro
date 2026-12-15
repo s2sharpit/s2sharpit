@@ -1,0 +1,45 @@
+---
+import Icon from "./Icon.astro";
+import { site, socials } from "@/data/site";
+---
+<section id="contact" aria-labelledby="contact-title" class="relative mx-auto max-w-7xl px-5 pt-20 pb-12 sm:px-8 lg:pt-32">
+  <p class="eyebrow flex items-center gap-3">
+    <span class="text-accent">05</span>
+    <span class="h-px w-10 bg-line" aria-hidden="true"></span>
+    Contact
+  </p>
+  <h2 id="contact-title" class="reveal mt-6 font-display text-[clamp(3rem,10vw,9rem)] leading-[0.9] font-extrabold tracking-[-0.05em]">
+    Have an idea?<br />
+    <span class="text-muted">Let’s build it.</span>
+  </h2>
+  <p class="mt-8 max-w-xl text-lg text-muted">{site.availability}. The fastest way to reach me is email.</p>
+
+  <a
+    href={`mailto:${site.email}`}
+    class="group mt-8 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.5rem,5vw,3.25rem)] font-semibold tracking-[-0.03em] break-all hover:text-accent"
+  >
+    <span class="link-u">{site.email}</span>
+    <span class="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-accent-ink transition-transform duration-300 group-hover:rotate-45 sm:size-16">
+      <Icon name="arrow" class="size-6 sm:size-7" />
+    </span>
+  </a>
+
+  <ul class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-4" aria-label="Elsewhere">
+    {socials.map((s) => (
+      <li class="bg-bg">
+        <a
+          href={s.href}
+          target={s.href.startsWith("http") ? "_blank" : undefined}
+          rel={s.href.startsWith("http") ? "me noopener" : undefined}
+          class="group flex items-center justify-between gap-4 px-6 py-5 transition-colors hover:bg-surface"
+        >
+          <span class="flex items-center gap-3 font-medium">
+            <Icon name={s.icon} class="size-5 text-muted transition-colors group-hover:text-accent" />
+            {s.label}
+          </span>
+          <Icon name="arrow" class="size-4 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

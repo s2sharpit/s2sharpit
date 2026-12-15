@@ -1,0 +1,23 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { about, site } from "@/data/site";
+const [lead, ...rest] = about;
+---
+<Section id="about" index="01" title="About" kicker="Who I am">
+  <div class="reveal space-y-6">
+    <p class="text-pretty font-display text-xl leading-[1.35] font-medium tracking-[-0.01em] sm:text-3xl sm:leading-[1.3]">
+      {lead}
+    </p>
+    {rest.map((p) => <p class="max-w-2xl text-pretty text-lg leading-relaxed text-muted">{p}</p>)}
+    <a
+      href={site.cv}
+      target="_blank"
+      rel="noopener"
+      class="group mt-4 inline-flex items-center gap-2 text-base font-semibold text-fg hover:text-accent"
+    >
+      <span class="link-u">View curriculum vitae</span>
+      <Icon name="arrow" class="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    </a>
+  </div>
+</Section>

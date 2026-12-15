@@ -1,0 +1,29 @@
+---
+interface Props {
+  id: string;
+  index: string;
+  title: string;
+  kicker?: string;
+}
+const { id, index, title, kicker } = Astro.props;
+---
+<section id={id} aria-labelledby={`${id}-title`} class="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <header class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <p class="eyebrow flex items-center gap-3">
+          <span class="text-accent">{index}</span>
+          <span class="h-px w-10 bg-line" aria-hidden="true"></span>
+          {kicker ?? title}
+        </p>
+        <h2 id={`${id}-title`} class="mt-4 font-display text-5xl font-bold tracking-[-0.04em] sm:text-6xl">
+          {title}
+        </h2>
+        <slot name="aside" />
+      </div>
+    </header>
+    <div class="lg:col-span-8">
+      <slot />
+    </div>
+  </div>
+</section>

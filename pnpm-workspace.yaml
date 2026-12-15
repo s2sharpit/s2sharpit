@@ -1,7 +1,5 @@
 packages:
   - '.'
 allowBuilds:
-  '@firebase/util': true
-  protobufjs: true
+  esbuild: true
   sharp: true
-  unrs-resolver: true
