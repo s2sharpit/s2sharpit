@@ -4,9 +4,9 @@ import Entry from "./Entry.astro";
 import Icon from "./Icon.astro";
 import { experience, site } from "@/data/site";
 ---
-<section id="experience" class="scroll-mt-24 lg:scroll-mt-36" aria-labelledby="experience-title">
+<section id="experience" class="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-labelledby="experience-title">
   <MobileHeading id="experience-title" title="Experience" />
-  <ol class="group/list flex flex-col gap-12">
+  <ol class="group/list">
     {experience.map((job) => (
       <Entry
         timeline={job.timeline}

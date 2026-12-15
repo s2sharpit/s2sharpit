@@ -87,13 +87,7 @@ const personLd = {
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
   </head>
-  <body class="font-sans bg-background text-foreground antialiased transition-colors duration-300">
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
-    >
-      Skip to content
-    </a>
+  <body class="bg-background font-sans leading-relaxed text-muted-text antialiased transition-colors duration-300">
     <slot />
   </body>
 </html>

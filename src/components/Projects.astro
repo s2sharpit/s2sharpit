@@ -3,9 +3,9 @@ import MobileHeading from "./MobileHeading.astro";
 import Entry from "./Entry.astro";
 import { projects } from "@/data/site";
 ---
-<section id="projects" class="scroll-mt-24 lg:scroll-mt-36" aria-labelledby="projects-title">
+<section id="projects" class="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-labelledby="projects-title">
   <MobileHeading id="projects-title" title="Projects" />
-  <ol class="group/list flex flex-col gap-12">
+  <ol class="group/list">
     {projects.map((p) => (
       <Entry
         timeline={p.timeline}
