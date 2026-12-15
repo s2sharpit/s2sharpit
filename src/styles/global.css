@@ -3,7 +3,6 @@
 @import "@fontsource-variable/dm-sans/wght-italic.css";
 @import "tailwindcss";
 
-@custom-variant short (@media (max-height: 820px));
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {

@@ -4,14 +4,13 @@ import avatar from "@/assets/s2sharpit.jpg";
 import Icon from "./Icon.astro";
 import { nav, site, socials } from "@/data/site";
 ---
-<header class="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24 lg:short:py-12">
+<header class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
   <div>
-    <!-- Avatar sits beside the name so the sidebar fits short laptop screens. -->
-    <div class="flex items-center gap-4 sm:gap-5">
+    <!-- Profile avatar: opens a larger photo in a native dialog -->
     <button
       type="button"
       id="avatar-open"
-      class="relative block w-16 h-16 sm:w-20 sm:h-20 lg:short:w-16 lg:short:h-16 rounded-full overflow-hidden border border-accent/20 p-0.5 bg-background shrink-0 cursor-pointer group hover:scale-105 hover:border-accent hover:shadow-[0_0_15px_var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300 ease-out"
+      class="mb-4 relative block w-20 h-20 rounded-full overflow-hidden border border-accent/20 p-0.5 bg-background shrink-0 cursor-pointer group hover:scale-105 hover:border-accent hover:shadow-[0_0_15px_var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300 ease-out"
       aria-haspopup="dialog"
       aria-controls="avatar-dialog"
       aria-label="View profile picture in large size"
@@ -30,24 +29,23 @@ import { nav, site, socials } from "@/data/site";
       </span>
     </button>
 
-    <h1 class="font-display text-4xl font-bold leading-none tracking-tight text-foreground sm:text-5xl xl:text-6xl lg:short:text-5xl"><a href="/">{site.name}</a></h1>
-    </div>
-    <h2 class="mt-5 lg:short:mt-3 font-sans text-lg font-medium tracking-tight text-foreground sm:text-xl">{site.role}</h2>
+    <h1 class="font-display text-5xl font-bold tracking-tight text-foreground sm:text-6xl"><a href="/">{site.name}</a></h1>
+    <h2 class="mt-3 font-sans text-lg font-medium tracking-tight text-foreground sm:text-xl">{site.role}</h2>
     <p class="mt-1 text-sm">{site.location}</p>
-    <p class="mt-3 max-w-xs leading-normal italic text-pretty">
+    <p class="mt-4 max-w-xs leading-normal italic text-pretty">
       Full-stack engineer. AI systems builder. High bias for action
     </p>
 
     <!-- Desktop scroll-spy menu -->
     <nav class="nav hidden lg:block" aria-label="In-page jump links">
-      <ul class="mt-16 w-max lg:short:mt-8">
+      <ul class="mt-16 w-max">
         {nav.map((item, i) => (
           <li>
             <a
               href={item.href}
               data-spy={item.href.slice(1)}
               aria-current={i === 0 ? "true" : undefined}
-              class="group flex items-center py-3 lg:short:py-2"
+              class="group flex items-center py-3"
             >
               <span class="mr-4 h-px w-8 bg-muted-text/50 transition-all group-hover:w-16 group-hover:bg-foreground group-focus-visible:w-16 group-focus-visible:bg-foreground group-aria-[current]:w-16 group-aria-[current]:bg-accent motion-reduce:transition-none"></span>
               <span class="text-xs font-bold uppercase tracking-widest text-muted-text group-hover:text-foreground group-focus-visible:text-foreground group-aria-[current]:text-accent">
@@ -61,7 +59,7 @@ import { nav, site, socials } from "@/data/site";
   </div>
 
   <!-- Socials and theme toggle -->
-  <div class="ml-1 mt-8 flex shrink-0 items-center">
+  <div class="ml-1 mt-8 flex items-center">
     <ul class="flex items-center" aria-label="Social media">
       {socials.map((s) => {
         const external = s.href.startsWith("http");
