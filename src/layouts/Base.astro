@@ -20,7 +20,7 @@ const personLd = {
   name: site.name,
   alternateName: site.handle,
   url: site.url,
-  image: new URL("/s2sharpit.png", Astro.site).href,
+  image: new URL("/s2sharpit.jpg", Astro.site).href,
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   worksFor: { "@type": "Organization", name: experience[0].company, url: experience[0].companyUrl },
