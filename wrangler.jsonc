@@ -7,5 +7,7 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Needed for Cloudflare preview builds on pull requests (`wrangler preview`).
+  "previews": {}
 }
