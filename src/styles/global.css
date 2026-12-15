@@ -101,20 +101,28 @@ dialog.lightbox {
   max-height: 80vh;
   overflow: visible;
   opacity: 0;
-  transform: translateY(1rem) scale(0.95);
   transition:
     opacity 0.3s ease-out,
-    transform 0.3s ease-out,
     overlay 0.3s allow-discrete,
     display 0.3s allow-discrete;
 }
 dialog.lightbox[open] {
   opacity: 1;
+}
+/* Only the photo moves. A transform on the dialog itself would become the containing
+   block of the fixed close button, so the button would jump during the animation. */
+dialog.lightbox img {
+  transform: translateY(1rem) scale(0.95);
+  transition: transform 0.3s ease-out;
+}
+dialog.lightbox[open] img {
   transform: none;
 }
 @starting-style {
   dialog.lightbox[open] {
     opacity: 0;
+  }
+  dialog.lightbox[open] img {
     transform: translateY(1rem) scale(0.95);
   }
 }
