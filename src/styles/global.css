@@ -126,3 +126,41 @@ dialog.lightbox::backdrop {
     overlay 0.3s allow-discrete,
     display 0.3s allow-discrete;
 }
+
+/* Theme toggle: sun (dark theme) <-> moon (light theme) morph, transitions only while .is-animating. */
+.theme-toggle svg * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.theme-toggle .tt-core {
+  transform: scale(0.5);
+}
+.theme-toggle .tt-cut {
+  transform: translate(9px, -9px);
+}
+.theme-toggle .tt-rays {
+  opacity: 1;
+  transform: none;
+}
+[data-theme="light"] .theme-toggle .tt-core {
+  transform: none;
+}
+[data-theme="light"] .theme-toggle .tt-cut {
+  transform: none;
+}
+[data-theme="light"] .theme-toggle .tt-rays {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+.theme-toggle.is-animating .tt-core,
+.theme-toggle.is-animating .tt-cut,
+.theme-toggle.is-animating .tt-rays {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle.is-animating * {
+    transition: none !important;
+  }
+}

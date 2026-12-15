@@ -89,11 +89,20 @@ const showAvatar = false;
     <button
       id="theme-toggle"
       type="button"
-      class="group ml-1 flex items-center justify-center p-2 rounded-full border border-border bg-accent/3 text-muted-text hover:text-accent hover:border-accent/30 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer select-none"
+      class="theme-toggle ml-1 flex items-center justify-center p-2 rounded-full border border-border bg-accent/3 text-muted-text hover:text-accent hover:border-accent/30 transition-colors cursor-pointer select-none"
       aria-label="Switch to light theme"
     >
-      <Icon name="sun" class="w-5 h-5 hidden dark:block transition-transform duration-500 group-hover:rotate-45" />
-      <Icon name="moon" class="w-5 h-5 block dark:hidden transition-transform duration-500 group-hover:-rotate-12" />
+      <!-- One icon that morphs: sun in dark mode, moon in light mode. Animates only on click. -->
+      <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <mask id="theme-moon-mask">
+          <rect width="24" height="24" fill="white" />
+          <circle class="tt-cut" cx="17" cy="7" r="8" fill="black" />
+        </mask>
+        <circle class="tt-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#theme-moon-mask)" />
+        <g class="tt-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4" />
+        </g>
+      </svg>
     </button>
   </div>
 </header>
@@ -132,6 +141,9 @@ const showAvatar = false;
     toggle.setAttribute("aria-label", `Switch to ${root.dataset.theme === "dark" ? "light" : "dark"} theme`);
   label();
   toggle.addEventListener("click", () => {
+    // Enable the morph transition only for this click, so nothing animates on load or hover.
+    toggle.classList.add("is-animating");
+    window.setTimeout(() => toggle.classList.remove("is-animating"), 600);
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     localStorage.setItem("theme", next);
