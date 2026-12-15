@@ -21,3 +21,6 @@ pnpm-debug.log*
 
 # AI
 .antigravitycli
+
+# cloudflare
+.wrangler/
