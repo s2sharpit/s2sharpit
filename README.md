@@ -52,7 +52,6 @@
 This repo is my GitHub profile README and also the source of [s2sharpit.dev](https://s2sharpit.dev).
 
 - **Built with** [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
-- **Hosted on** Cloudflare Workers static assets. Every pull request gets a preview build.
 - **Content** lives in [`src/data/site.ts`](src/data/site.ts), so updating text never touches markup.
 
 ```sh
