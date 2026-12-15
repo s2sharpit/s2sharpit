@@ -3,10 +3,14 @@ import { Image } from "astro:assets";
 import avatar from "@/assets/s2sharpit.jpg";
 import Icon from "./Icon.astro";
 import { nav, site, socials } from "@/data/site";
+
+// Photo is hidden for now; set to true to bring back the avatar and its lightbox.
+const showAvatar = false;
 ---
 <header class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
   <div>
     <!-- Profile avatar: opens a larger photo in a native dialog -->
+    {showAvatar && (
     <button
       type="button"
       id="avatar-open"
@@ -28,8 +32,9 @@ import { nav, site, socials } from "@/data/site";
         />
       </span>
     </button>
+    )}
 
-    <h1 class="font-display text-5xl font-bold tracking-tight text-foreground sm:text-6xl"><a href="/">{site.name}</a></h1>
+    <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl"><a href="/">{site.name}</a></h1>
     <h2 class="mt-3 font-sans text-lg font-medium tracking-tight text-foreground sm:text-xl">{site.role}</h2>
     <p class="mt-1 text-sm">{site.location}</p>
     <p class="mt-4 max-w-xs leading-normal italic text-pretty">
@@ -93,6 +98,7 @@ import { nav, site, socials } from "@/data/site";
   </div>
 </header>
 
+{showAvatar && (
 <dialog id="avatar-dialog" class="lightbox" aria-label="Profile picture of Tushar Saini" closedby="any">
   <form method="dialog">
     <button
@@ -115,6 +121,7 @@ import { nav, site, socials } from "@/data/site";
     class="aspect-square w-full rounded-2xl border border-border object-cover shadow-2xl"
   />
 </dialog>
+)}
 
 <script>
   const root = document.documentElement;
@@ -132,8 +139,9 @@ import { nav, site, socials } from "@/data/site";
   });
 
   // Avatar lightbox; locks page scroll while open.
-  const dialog = document.getElementById("avatar-dialog") as HTMLDialogElement;
-  document.getElementById("avatar-open")!.addEventListener("click", () => {
+  const dialog = document.getElementById("avatar-dialog") as HTMLDialogElement | null;
+  if (dialog) {
+  document.getElementById("avatar-open")?.addEventListener("click", () => {
     dialog.showModal();
     document.body.style.overflow = "hidden";
   });
@@ -141,6 +149,7 @@ import { nav, site, socials } from "@/data/site";
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
   });
+  }
 
   // Scroll spy: the active link is the last section whose top has passed 30% of the viewport,
   // and the final section once the page bottom is reached.
