@@ -4,14 +4,14 @@ import { skills } from "@/data/site";
 ---
 <section id="skills" class="scroll-mt-24 lg:scroll-mt-36" aria-labelledby="skills-title">
   <MobileHeading id="skills-title" title="Skills" />
-  <dl class="space-y-5">
+  <dl class="space-y-6">
     {skills.map((g) => (
       <div class="grid grid-cols-1 sm:grid-cols-4 sm:gap-6 items-start">
-        <dt class="mb-1.5 sm:mb-0 text-xs font-bold uppercase tracking-widest text-muted-text font-sans pt-0.5">{g.category}</dt>
+        <dt class="mb-1.5 sm:mb-0 text-xs font-semibold uppercase tracking-widest text-foreground font-sans pt-1.5">{g.category}</dt>
         <dd class="sm:col-span-3">
-          <ul class="flex flex-wrap gap-2">
+          <ul class="flex flex-wrap gap-1.5">
             {g.items.map((s) => (
-              <li class="inline-flex items-center rounded-full border border-accent/15 bg-accent/10 px-3.5 py-1 text-xs font-medium text-accent hover:bg-accent/15 hover:border-accent/30 hover:-translate-y-0.5 transition-all duration-300 select-none">
+              <li class="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent">
                 {s}
               </li>
             ))}

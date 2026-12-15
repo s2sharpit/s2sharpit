@@ -70,6 +70,7 @@ export type Project = {
   name: string;
   summary: string;
   timeline: string;
+  impact: string;
   techstack: string[];
   live?: string;
   source?: string;
@@ -79,6 +80,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "PawProtect",
+    impact: "Gemini AI reads veterinary PDFs and returns eligibility decisions as validated JSON.",
     summary: "AI-Powered Pet Insurance Platform",
     timeline: "Feb – May 2026",
     techstack: ["Java", "Spring Boot", "FastAPI", "Angular SSR", "MySQL", "Docker", "GitHub Actions", "Google Gemini AI"],
@@ -89,6 +91,7 @@ export const projects: Project[] = [
   },
   {
     name: "CodeFusion",
+    impact: "Students showcase GitHub-enriched projects and discover peers through search and filters.",
     summary: "Developer Project Sharing Platform",
     timeline: "Mar – May 2024",
     techstack: ["Next.js", "Node.js", "MongoDB", "TailwindCSS", "GitHub API"],
@@ -99,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     name: "Drug Addiction Risk Prediction Model",
+    impact: "81% accuracy on a 13,000-sample test set across three benchmarked models.",
     summary: "ML Classification",
     timeline: "Feb – Jun 2025",
     techstack: ["Python", "Scikit-learn", "Pandas", "Matplotlib"],
@@ -108,6 +112,7 @@ export const projects: Project[] = [
   },
   {
     name: "B. S. Senior Secondary",
+    impact: "Live in production, designed for a non-technical audience.",
     summary: "School Website",
     timeline: "Feb – Jun 2025",
     techstack: ["Next.js", "React", "Tailwind CSS", "TypeScript"],

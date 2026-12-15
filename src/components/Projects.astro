@@ -5,12 +5,13 @@ import { projects } from "@/data/site";
 ---
 <section id="projects" class="scroll-mt-24 lg:scroll-mt-36" aria-labelledby="projects-title">
   <MobileHeading id="projects-title" title="Projects" />
-  <ol class="group/list flex flex-col space-y-12">
+  <ol class="group/list flex flex-col gap-12">
     {projects.map((p) => (
       <Entry
         timeline={p.timeline}
         title={`${p.name} — ${p.summary}`}
         href={(p.live ?? p.source)!}
+        impact={p.impact}
         description={p.description}
         tags={p.techstack}
       />

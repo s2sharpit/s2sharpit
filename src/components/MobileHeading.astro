@@ -4,6 +4,6 @@
 interface Props { id: string; title: string }
 const { id, title } = Astro.props;
 ---
-<div class="sticky top-0 z-20 -mx-6 mb-4 bg-background/80 px-6 py-5 backdrop-blur-md lg:sr-only">
-  <h2 id={id} class="text-base sm:text-lg font-bold uppercase tracking-widest text-accent">{title}</h2>
+<div class="sticky top-0 z-20 -mx-6 mb-4 bg-background/75 px-6 py-5 md:-mx-12 md:px-12 backdrop-blur-md lg:sr-only">
+  <h2 id={id} class="font-sans text-sm font-bold uppercase tracking-widest text-foreground">{title}</h2>
 </div>

@@ -4,7 +4,7 @@ import avatar from "@/assets/s2sharpit.jpg";
 import Icon from "./Icon.astro";
 import { nav, site, socials } from "@/data/site";
 ---
-<header class="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:pt-20 lg:pb-12">
+<header class="lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
   <div>
     <!-- Profile avatar: opens a larger photo in a native dialog -->
     <button
@@ -32,12 +32,12 @@ import { nav, site, socials } from "@/data/site";
     <h1 class="text-5xl sm:text-6xl font-bold font-display tracking-tight text-foreground">{site.name}</h1>
     <p class="text-foreground font-sans font-medium text-base sm:text-lg mt-2">{site.role}</p>
     <p class="text-muted-text font-sans text-sm mt-1">{site.location}</p>
-    <p class="text-muted-text text-sm sm:text-base max-w-xs mt-2.5 leading-relaxed font-sans font-normal italic text-pretty">
+    <p class="text-muted-text text-base max-w-xs mt-4 leading-relaxed font-sans font-normal italic text-pretty">
       Full-stack engineer. AI systems builder. High bias for action
     </p>
 
     <!-- Desktop scroll-spy menu -->
-    <nav class="hidden lg:block mt-8" aria-label="Table of contents">
+    <nav class="hidden lg:block mt-16" aria-label="Table of contents">
       <ul class="flex flex-col space-y-1 w-max">
         {nav.map((item, i) => (
           <li>
@@ -137,24 +137,29 @@ import { nav, site, socials } from "@/data/site";
     if (e.target === dialog) dialog.close();
   });
 
-  // Scroll spy for the desktop menu.
-  const links = new Map(
-    [...document.querySelectorAll<HTMLAnchorElement>("[data-spy]")].map((a) => [a.dataset.spy!, a]),
-  );
-  const spy = new IntersectionObserver(
-    (entries) => {
-      const visible = entries.find((e) => e.isIntersecting);
-      if (!visible) return;
-      links.forEach((a, id) =>
-        id === visible.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"),
-      );
-    },
-    { rootMargin: "-25% 0px -55% 0px", threshold: 0.1 },
-  );
-  links.forEach((_, id) => {
-    const el = document.getElementById(id);
-    if (el) spy.observe(el);
-  });
+  // Scroll spy: the active link is the last section whose top has passed 30% of the viewport,
+  // and the final section once the page bottom is reached.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-spy]")];
+  const sections = links.map((a) => document.getElementById(a.dataset.spy!)).filter(Boolean) as HTMLElement[];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = innerHeight * 0.3;
+    let active = 0;
+    sections.forEach((sec, i) => {
+      if (sec.getBoundingClientRect().top <= line) active = i;
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) active = sections.length - 1;
+    links.forEach((a, i) => (i === active ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  };
+  addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  addEventListener("resize", update);
+  update();
 
   // Cursor spotlight on desktop.
   const spot = document.getElementById("spotlight");
