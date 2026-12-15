@@ -4,8 +4,8 @@ import avatar from "@/assets/s2sharpit.jpg";
 import Icon from "./Icon.astro";
 import { nav, site, socials } from "@/data/site";
 
-// Photo is hidden for now; set to true to bring back the avatar and its lightbox.
-const showAvatar = false;
+// Photo shows only in the single-column layout (below lg); the desktop sidebar stays text-only.
+const showAvatar = true;
 ---
 <header class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
   <div>
@@ -14,7 +14,7 @@ const showAvatar = false;
     <button
       type="button"
       id="avatar-open"
-      class="mb-4 relative block w-20 h-20 rounded-full overflow-hidden border border-accent/20 p-0.5 bg-background shrink-0 cursor-pointer group hover:scale-105 hover:border-accent hover:shadow-[0_0_15px_var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300 ease-out"
+      class="mb-4 relative block lg:hidden w-20 h-20 rounded-full overflow-hidden border border-accent/20 p-0.5 bg-background shrink-0 cursor-pointer group hover:scale-105 hover:border-accent hover:shadow-[0_0_15px_var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-300 ease-out"
       aria-haspopup="dialog"
       aria-controls="avatar-dialog"
       aria-label="View profile picture in large size"
