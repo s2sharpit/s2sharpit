@@ -82,10 +82,28 @@
   }
 }
 
-/* Cursor spotlight (desktop, fine pointers only; position set by a tiny script). */
+/* Spotlight. Rests near the top right (also before any script runs) until the
+   script moves it to the pointer or finger. The position properties are
+   registered so they can animate: the script adds .is-settling for the first
+   move only, so the glow glides to the pointer and then follows it directly. */
+@property --mouse-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 75%;
+}
+@property --mouse-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 20%;
+}
+.spotlight.is-settling {
+  transition:
+    --mouse-x 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    --mouse-y 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
 .spotlight {
   background: radial-gradient(
-    600px at var(--mouse-x, -600px) var(--mouse-y, -600px),
+    600px at var(--mouse-x) var(--mouse-y),
     var(--spotlight-color),
     transparent 80%
   );

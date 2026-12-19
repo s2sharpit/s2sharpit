@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import Spotlight from "@/components/Spotlight.astro";
 import sansFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import { site, socials, experience } from "@/data/site";
 
@@ -86,6 +87,7 @@ const personLd = {
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
   </head>
   <body class="bg-background font-sans leading-relaxed text-muted-text antialiased transition-colors duration-300">
+    <Spotlight />
     <slot />
   </body>
 </html>

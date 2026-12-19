@@ -1,0 +1,58 @@
+---
+// Page-wide spotlight glow, rendered by Base.astro so every page gets it.
+---
+<div id="spotlight" class="spotlight pointer-events-none fixed inset-0 z-30" aria-hidden="true"></div>
+
+<script>
+  // Spotlight. It starts resting near the top right (the @property initial values),
+  // then follows the cursor, or on touch screens wherever the finger is.
+  // The layer is fixed, so viewport coordinates keep it with the pointer while
+  // the page scrolls underneath.
+  const spot = document.getElementById("spotlight");
+  if (spot) {
+    let frame = 0;
+    // The first move after load (or after resting) glides from the resting spot;
+    // later moves follow the pointer directly. The timer is a fallback for when no
+    // transition runs (target unchanged, or @property unsupported).
+    let settled = false;
+    let settleTimer = 0;
+    const settle = () => {
+      settled = true;
+      clearTimeout(settleTimer);
+      spot.classList.remove("is-settling");
+    };
+    spot.addEventListener("transitionend", (e) => {
+      if (e.propertyName.startsWith("--mouse")) settle();
+    });
+    const move = (x: number, y: number) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!settled && !spot.classList.contains("is-settling")) {
+          spot.classList.add("is-settling");
+          settleTimer = window.setTimeout(settle, 1000);
+        }
+        spot.style.setProperty("--mouse-x", `${x}px`);
+        spot.style.setProperty("--mouse-y", `${y}px`);
+      });
+    };
+
+    if (matchMedia("(pointer: fine)").matches) {
+      addEventListener("pointermove", (e) => move(e.clientX, e.clientY), { passive: true });
+    } else {
+      const rest = () => {
+        cancelAnimationFrame(frame);
+        settle();
+        settled = false;
+        spot.style.removeProperty("--mouse-x");
+        spot.style.removeProperty("--mouse-y");
+      };
+      const touch = (e: TouchEvent) => {
+        const t = e.touches[0];
+        if (t) move(t.clientX, t.clientY);
+      };
+      addEventListener("resize", rest);
+      addEventListener("touchstart", touch, { passive: true });
+      addEventListener("touchmove", touch, { passive: true });
+    }
+  }
+</script>

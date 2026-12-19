@@ -82,7 +82,7 @@ export const projects: Project[] = [
     name: "INR Saathi",
     impact: "Offline-first Android health tracker: no account, no internet, all data stays on the phone.",
     summary: "INR & Warfarin Tracker for Android",
-    timeline: "Sep 2025 – Present",
+    timeline: "Dec 2026",
     techstack: ["Flutter", "Dart", "Drift (SQLite)", "Android"],
     live: "/projects/inr-saathi",
     description:

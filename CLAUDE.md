@@ -33,15 +33,16 @@ pnpm deploy       # build + wrangler deploy
 src/
   data/site.ts          ALL copy: site meta, socials, about, experience, projects, skills, nav
   layouts/Base.astro    <head>: SEO, OG/Twitter, Person JSON-LD, font preload, pre-paint theme script
-  pages/index.astro     page shell: spotlight layer, skip link, 48/52 two-column layout
+  pages/index.astro     page shell: skip link, 48/52 two-column layout
   pages/404.astro
   components/
     Sidebar.astro       sticky left column (name, nav, socials, theme toggle, mobile-only avatar + lightbox)
-                        and the page script (theme toggle, scroll spy, spotlight)
+                        and the page script (theme toggle, scroll spy)
     Entry.astro         shared experience/project card
     About / Experience / Projects / Skills / Footer.astro
     MobileHeading.astro sticky section title on small screens (sr-only on lg)
     Icon.astro          inline SVG icons, including the morphing "theme" icon
+    Spotlight.astro     page-wide cursor glow (layer + script), rendered by Base.astro
   styles/global.css     color tokens (dark + light), spotlight, lightbox, theme-toggle morph
   assets/s2sharpit.jpg  avatar source, processed by astro:assets (served as WebP)
 public/
@@ -68,8 +69,9 @@ To change content, edit `src/data/site.ts`. You almost never need to touch marku
   - The avatar shows **only below `lg`** (single-column layouts).
   - The lightbox is a native `<dialog>`. Animate the `<img>` inside it, never the dialog itself, because a transform on the dialog makes the fixed close button jump.
 - **Spotlight:**
-  - The layer is `fixed` below `lg` and `absolute` at `lg` and up, and the script picks matching coordinates.
-  - With a mouse it follows the cursor. On touch screens it rests at the top right and follows the finger.
+  - It lives in `components/Spotlight.astro` (layer + script) and is rendered by `Base.astro`, so every page gets it. Don't put it back in a single page.
+  - The layer is `fixed` at every width and uses viewport coordinates. Don't make it `absolute` at `lg`: the glow then stays at the top of the page and scrolls away.
+  - It starts at the top right (the `@property` initial values `75% 20%` for `--mouse-x`/`--mouse-y`), so it shows on first load before any pointer movement. The first move glides there (`.is-settling` transition, removed on `transitionend`), and after that it tracks without lag. With a mouse it then follows the cursor. On touch screens it follows the finger and goes back to the top right on resize.
 - **Images:** `public/s2sharpit.jpg` is the profile photo, and the 16 MB PNG is gone. `_redirects` keeps a `301` from `/s2sharpit.png` to the JPG for old links. That's intentional, so don't remove it. Favicons stay in their formats (svg, ico, png for Apple).
 - **Accessibility:** keep the skip link, `aria-current` for the scroll spy, sr-only labels on icon links, and `prefers-reduced-motion` handling. Aim for 0 axe violations and Lighthouse 100s.
 
