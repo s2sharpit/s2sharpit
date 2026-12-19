@@ -79,6 +79,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "INR Saathi",
+    impact: "Offline-first Android health tracker: no account, no internet, all data stays on the phone.",
+    summary: "INR & Warfarin Tracker for Android",
+    timeline: "Sep 2025 – Present",
+    techstack: ["Flutter", "Dart", "Drift (SQLite)", "Android"],
+    live: "/projects/inr-saathi",
+    description:
+      "Built an Android app for patients on warfarin to log INR readings against their own target range, tick off daily doses, manage medicines and keep symptom notes, with a custom INR trend chart. Local-first architecture on a Drift (SQLite) database with a backend-ready data model, so cloud backup and caregiver alerts can be added later without migrating user data. In closed testing on Google Play.",
+  },
+  {
     name: "PawProtect",
     impact: "Gemini AI reads veterinary PDFs and returns eligibility decisions as validated JSON.",
     summary: "AI-Powered Pet Insurance Platform",

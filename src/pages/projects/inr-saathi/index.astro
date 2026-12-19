@@ -1,0 +1,56 @@
+---
+// Landing page for the INR Saathi Android app. Linked from the Projects section.
+import Base from "@/layouts/Base.astro";
+
+const features = [
+  ["Log INR readings", "See each result against your own target range: below, within or above."],
+  ["INR trend chart", "Readings over time with the target range marked, to spot patterns."],
+  ["Daily dose checklist", "Tick off today's medicines so you never wonder whether you took them."],
+  ["Medicines and notes", "Keep your medicine list, plus notes on symptoms, diet or missed doses."],
+  ["Full history", "Every reading, dose and note in one timeline for your next doctor visit."],
+  ["Private by design", "No account, no internet, no tracking. Everything stays on your phone."],
+];
+---
+<Base
+  title="INR Saathi – INR & Warfarin Tracker"
+  description="INR Saathi is an offline Android app for people on warfarin to log INR readings, track daily doses and see their trend. No account needed."
+>
+  <main id="content" class="mx-auto max-w-3xl px-6 py-16 md:py-24">
+    <a href="/#projects" class="inline-flex w-fit items-baseline text-sm font-medium text-foreground transition-colors hover:text-accent">← Projects</a>
+
+    <div class="mt-10 flex items-center gap-5">
+      <img src="/projects/inr-saathi/icon.png" alt="" width="80" height="80" class="h-20 w-20 rounded-[22%]" />
+      <div>
+        <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">INR Saathi</h1>
+        <p class="mt-1 text-sm">Track INR. Stay Safe. Stay Strong.</p>
+      </div>
+    </div>
+
+    <p class="mt-8 text-base">
+      An Android app for people on warfarin and other blood thinners. It replaces the paper notebook: log INR
+      results, confirm each day's dose, and have the full picture ready when you see your doctor.
+    </p>
+
+    <p class="mt-6 inline-flex rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent">
+      In closed testing on Google Play · public release coming soon
+    </p>
+
+    <h2 class="mt-12 text-xl font-bold text-foreground">What it does</h2>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+      {features.map(([title, body]) => (
+        <li class="rounded-md border border-border p-4">
+          <p class="font-medium text-foreground">{title}</p>
+          <p class="mt-1 text-sm">{body}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-10 text-sm">
+      INR Saathi is a tracking tool only. It does not give medical advice or recommend dose changes.
+    </p>
+
+    <p class="mt-6 text-sm">
+      <a href="/projects/inr-saathi/privacy" class="text-accent underline underline-offset-3">Privacy policy</a>
+    </p>
+  </main>
+</Base>

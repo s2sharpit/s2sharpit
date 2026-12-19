@@ -4,3 +4,11 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+minimumReleaseAgeExclude:
+  - magic-string@1.5.0
+# Also install WebAssembly builds: Windows Smart App Control can block
+# Astro's unsigned native compiler, and Astro falls back to the wasm one.
+supportedArchitectures:
+  cpu:
+    - current
+    - wasm32

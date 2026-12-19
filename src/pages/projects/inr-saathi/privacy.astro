@@ -1,0 +1,126 @@
+---
+// Privacy policy for the INR Saathi Android app, linked from its Google Play listing.
+// Source copy: heartsafe_inr/docs/store/privacy-policy.html — keep the two in sync.
+import Base from "@/layouts/Base.astro";
+import { site } from "@/data/site";
+
+const effective = "19 December 2026";
+---
+<Base
+  title="INR Saathi – Privacy Policy"
+  description="Privacy policy for INR Saathi, an Android app for tracking INR readings and warfarin doses. No account, no data collection: everything stays on your phone."
+>
+  <main id="content" class="mx-auto max-w-3xl px-6 py-16 md:py-24">
+    <a href="/projects/inr-saathi" class="inline-flex w-fit items-baseline text-sm font-medium text-foreground transition-colors hover:text-accent">← INR Saathi</a>
+
+    <p class="mt-10 text-xs font-bold uppercase tracking-widest text-accent">INR Saathi</p>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">Privacy Policy</h1>
+    <p class="mt-3 text-sm">Effective date: {effective}</p>
+
+    <div class="policy mt-10 space-y-4">
+      <p>
+        INR Saathi (“the app”) helps people taking warfarin and other blood thinners keep track of their INR
+        readings, daily doses, medicines and notes. This policy explains what happens to the information you
+        enter in the app.
+      </p>
+
+      <h2>Summary</h2>
+      <ul>
+        <li>No account or login is needed.</li>
+        <li>Everything you enter is stored only on your phone.</li>
+        <li>We do not collect, receive, sell or share your data.</li>
+        <li>The app contains no ads, analytics or tracking.</li>
+      </ul>
+
+      <h2>Information you enter</h2>
+      <p>You can enter health-related information in the app, such as:</p>
+      <ul>
+        <li>INR readings and test dates</li>
+        <li>your INR target range</li>
+        <li>medicines, doses and whether each dose was taken</li>
+        <li>notes about symptoms or events</li>
+        <li>profile details you choose to add, such as your name or your doctor’s name</li>
+      </ul>
+      <p>
+        This information is saved in a database on your device. It is not sent to us or to any other server.
+        The app does not use the internet.
+      </p>
+
+      <h2>Information we collect</h2>
+      <p>
+        None. We do not collect personal information, device identifiers, location, contacts or usage data. The
+        app does not include any third-party analytics, advertising or crash-reporting tools.
+      </p>
+
+      <h2>Device backups</h2>
+      <p>
+        Android may include the app’s data in your phone’s own backup (for example, a Google account backup) if
+        you have turned backup on in your phone’s settings. That backup is controlled by you and your backup
+        provider, not by us, and we cannot see it.
+      </p>
+
+      <h2>Sharing</h2>
+      <p>
+        We do not share your information with anyone. If you show your data to your doctor or a family member,
+        for example by showing them your screen, that is your choice.
+      </p>
+
+      <h2>Keeping and deleting your data</h2>
+      <p>
+        Your data stays on your phone until you delete it. You can delete entries inside the app, or remove all
+        app data by clearing the app’s storage in Android settings or uninstalling the app.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        Your data is protected by your phone’s own security, such as its screen lock. Please keep your phone
+        locked if it contains health information you want to keep private.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        The app is meant for adults. It is not directed at children under 13, and we do not knowingly collect
+        information from children.
+      </p>
+
+      <h2>Not medical advice</h2>
+      <p>
+        INR Saathi is a tracking tool only. It does not give medical advice or recommend dose changes. Always
+        follow your doctor’s instructions.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If future versions of the app add features such as online backup or caregiver alerts, this policy will
+        be updated before those features are released, and the effective date above will change.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        If you have questions about this policy, contact {site.name} at
+        <a href={`mailto:${site.email}?subject=INR%20Saathi%20privacy`}>{site.email}</a>.
+      </p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .policy h2 {
+    margin-top: 2.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+  }
+  .policy ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .policy li + li {
+    margin-top: 0.375rem;
+  }
+  .policy a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

@@ -12,6 +12,8 @@ interface Props {
   tags: string[];
 }
 const { timeline, datetime, title, href, subtitle, impact, description, tags } = Astro.props;
+// Only external links open in a new tab.
+const external = /^https?:\/\//.test(href);
 ---
 <li class="mb-12">
 <div class="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
@@ -23,8 +25,8 @@ const { timeline, datetime, title, href, subtitle, impact, description, tags } =
     <h3 class="font-sans font-medium leading-snug text-foreground">
       <a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
         class="group/link inline-flex items-baseline text-base font-medium leading-tight text-foreground hover:text-accent focus-visible:text-accent lg:group-hover:text-accent"
       >
         <span class="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" aria-hidden="true"></span>
